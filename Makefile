@@ -6,7 +6,7 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/09/30 18:05:04 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/09/30 18:52:41 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -76,7 +76,7 @@ fclean: clean
 	@make -C libft fclean --silent
 	@echo "$(GREEN)$(NAME) all files deleted!$(DEFAULT)"
 
-dclean:
+dclean: fclean
 	@rm -f $(DEBUG_OBJS)
 	@make -C libft fclean --silent
 	@echo "$(GREEN)debug obj files deleted!$(DEFAULT)"
