@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 01:52:49 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/30 17:19:53 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/13 04:45:54 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ void	free_tokens_list(t_tkn	**tokens)
 		free(*tokens);
 		*tokens = temp;
 	}
+	*tokens = NULL;
 }
 
 void	free_cmd_list(t_cmd	**commands)
@@ -55,6 +56,7 @@ void	free_cmd_list(t_cmd	**commands)
 		free_cmd(commands);
 		*commands = temp;
 	}
+	*commands = NULL;
 }
 
 void	clean_all_data(t_mini_data	*data)
@@ -64,5 +66,7 @@ void	clean_all_data(t_mini_data	*data)
 	free_array(data->envp);
 	free_cmd_list(&data->commands);
 	free_prompt_data(&data->prompt_d);
+	free_exec(data, &data->exec);
 	free_cwd(data);
+	ft_multifree(1, &data->tkn_buffer);
 }

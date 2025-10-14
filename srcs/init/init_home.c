@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 04:08:22 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/25 00:01:42 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 19:32:47 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 void	init_home(t_mini_data	*data)
 {
-	char	*home;
+	t_env	*home;
 
 	home = get_env_var(data->env, "HOME");
-	if (!home)
+	if (!home || !home->value)
 	{
 		set_env_var(data, "HOME", "/", SH_VAR);
 		ft_dprintf(2, "minishell: Could not find HOME, "

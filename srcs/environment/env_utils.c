@@ -6,13 +6,13 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:53:28 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/27 03:56:50 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/09 23:40:25 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
 
-t_env	*find_env_var(t_env *env, const char	*name)
+t_env	*get_env_var(t_env *env, char	*name)
 {
 	t_env		*tmp;
 	int			len;
@@ -76,7 +76,7 @@ int	env_list_len(t_env	*env)
 	len = 0;
 	while (list)
 	{
-		if (env->export == SH_VAR)
+		if (list->export == SH_VAR)
 			len++;
 		list = list->next;
 	}

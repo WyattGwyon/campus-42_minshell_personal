@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 23:52:50 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/30 17:17:52 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/13 04:44:24 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	free_array(char	**arr)
 
 void	free_cwd(t_mini_data	*data)
 {
-	free(data->cwd);
+	ft_multifree(2, &data->cwd, &data->oldpwd);
 }
 
 void	free_prompt_data(t_prompt_d	*prompt_d)
@@ -42,6 +42,34 @@ void	free_cmd(t_cmd	**cmd)
 {
 	free_array((*cmd)->outfile);
 	free_array((*cmd)->args);
-	ft_multifree(3, &(*cmd)->infile, &(*cmd)->write_mode, &(*cmd)->cmd_path);
-	free(*cmd);
+	ft_multifree(4, &(*cmd)->infile, &(*cmd)->write_mode, &(*cmd)->cmd_path, cmd);
+}
+
+void	free_exec(t_mini_data	*data, t_exec	*exec)
+{
+	if (exec->orig_stdin > 2)
+		close(exec->orig_stdin);
+	if (exec->orig_stdout > 2)
+		close(exec->orig_stdout);
+	if (exec->in_fd)
+	{
+		close_fd_array(exec->in_fd, exec->cmd_num);
+		free(exec->in_fd);
+	}
+	if (exec->out_fd)
+	{
+		close_fd_array(exec->out_fd, exec->cmd_num);
+		free(exec->out_fd);
+	}
+	if (exec->pipe)
+	{
+		close_all_pipes(data);
+		free_all_pipes(data);
+		free(exec->pipe);
+	}
+	if (exec->pid)
+		free(exec->pid);
+	if (exec->all_paths)
+		free_array(exec->all_paths);
+	ft_bzero(exec, sizeof(t_exec));
 }

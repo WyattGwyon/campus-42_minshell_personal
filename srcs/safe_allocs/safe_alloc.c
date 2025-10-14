@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 06:54:01 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/20 02:19:33 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/09 17:32:43 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,10 @@ void	*safe_realloc(t_mini_data	*data,
 
 	ptr = ft_realloc(orig_ptr, old_size, new_size);
 	if (!ptr)
+	{
+		free(orig_ptr);
 		exit_with_error(data, "ft_realloc");
+	}
 	return (ptr);
 }
 

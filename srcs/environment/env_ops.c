@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:51:12 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/25 01:27:20 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/13 06:21:58 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,15 @@
 
 static void	remove_env_node(t_mini_data	*data, t_env	*current, t_env	*prev);
 
-int	set_env_var(t_mini_data	*data, const char
-			*name, const char	*value, int export)
+int	set_env_var(t_mini_data	*data, char
+			*name, char	*value, int export)
 {
 	t_env	*existing;
 	t_env	*new_var;
 
 	if (!name)
 		return (0);
-	existing = find_env_var(data->env, name);
+	existing = get_env_var(data->env, name);
 	if (existing)
 	{
 		update_env_var_value(data, existing, value, export);
@@ -60,25 +60,6 @@ int	unset_env_var(t_mini_data	*data, const char	*name)
 	return (0);
 }
 
-char	*get_env_var(t_env	*env, char	*name)
-{
-	int			len;
-	t_env		*tmp;
-
-	len = 0;
-	tmp = env;
-	while (name[len] && (name[len] == '_' || ft_isalnum(name[len])))
-		len++;
-	while (tmp)
-	{
-		if (ft_strncmp(tmp->name, name, len) == 0
-			&& ft_strlen(tmp->name) == len)
-			return (tmp->value);
-		tmp = tmp->next;
-	}
-	return (NULL);
-}
-
 static void	remove_env_node(t_mini_data	*data, t_env	*current, t_env	*prev)
 {
 	if (prev)
@@ -86,4 +67,23 @@ static void	remove_env_node(t_mini_data	*data, t_env	*current, t_env	*prev)
 	else
 		data->env = current->next;
 	free_env_var(current);
+}
+
+int	is_valid_var_name(char	*name)
+{
+	int i;
+
+	i = 0;
+	if (!name || !name[0] || name[0] == '=')
+        return (0);
+	if (!ft_isalpha(name[i]) && name[i] != '_')
+		return (0);
+	i++;
+	while (name[i] && name[i] != '=')
+	{
+		if (!ft_isalnum(name[i]) && name[i] != '_')
+			return (0);
+		i++;
+	}
+	return (1);
 }

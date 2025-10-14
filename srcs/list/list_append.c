@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 23:45:54 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/16 06:27:47 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 19:41:15 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,12 +32,13 @@ void	append_to_list(void	**list_head, void	*new_node, size_t next_offset)
 	*(void **)(current + next_offset) = new_node;
 }
 
-void	append_token(t_mini_data	*data, char	*token)
+void	append_token(t_mini_data	*data, char	*token, t_tkn_tp tp)
 {
 	t_tkn	*new;
 
 	new = safe_calloc(data, 1, sizeof(t_tkn));
 	new->token = token;
+	new->type = tp;
 	append_to_list((void **)&data->tokens, new, offsetof(t_tkn, next));
 }
 

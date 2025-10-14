@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:37:56 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/24 01:41:22 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 19:39:40 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static int	check_directory_perm_access(char	*dir);
 
 int	builtin_cd(t_mini_data	*data, char	**args)
 {
-	char	*home;
+	t_env	*home;
 	int		argc;
 
 	argc = calc_argc(args);
@@ -32,12 +32,12 @@ int	builtin_cd(t_mini_data	*data, char	**args)
 			ft_dprintf(2, "minishell: cd: HOME not set\n");
 			return (1);
 		}
-		if (cd_try_directory(home) != 0)
+		if (cd_try_directory(home->value) != 0)
 			return (1);
 	}
 	else
 	{
-		if (cd_try_directory(args[1]) != 0)
+		if (cd_try_directory(args[1]))
 			return (1);
 	}
 	refresh_pwd(data);
@@ -70,12 +70,12 @@ static int	calc_argc(char	**args)
 
 static	int	cd_try_directory(char	*dir)
 {
-	if (check_directory_perm_access(dir) == 0)
+	if (check_directory_perm_access(dir) != 0)
 	{
 		if (chdir(dir) == -1)
 		{
 			ft_dprintf(2, "minishell: cd: %s: "
-				"No such file or directory\n", dir);
+				"chdir failed\n", dir);
 			return (1);
 		}
 	}
@@ -100,3 +100,4 @@ static int	check_directory_perm_access(char	*dir)
 				"Permission denied\n", dir), 1);
 	return (0);
 }
+

@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:42:19 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/23 01:58:00 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 19:40:05 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	builtin_unset(t_mini_data	*data, char	**args)
 		if (is_valid_varname(args[i]))
 		{
 			unset_env_var(data, args[i]);
-			convert_env_list_to_array(data);
+			create_envp_array(data);
 			exit_code = 0;
 		}
 		else

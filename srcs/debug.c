@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 18:02:26 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/30 18:07:40 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 19:56:43 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,13 +138,7 @@ void print_commands(t_cmd *cmd)
     const char *heredoc_color;
 
     if (!cmd)
-    {
-        printf("\n" CYAN "╔══════════════════════════════════════╗\n");
-        printf("║       COMMAND LIST (EMPTY)           ║\n");
-        printf("╚══════════════════════════════════════╝\n" DEFAULT "\n");
         return;
-    }
-
     i = 0;
     current = cmd;
 

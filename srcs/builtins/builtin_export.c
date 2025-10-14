@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:40:12 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/25 01:59:32 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 19:37:22 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,17 +19,15 @@ static void	handle_export_var(t_mini_data *data, char *arg);
 int	builtin_export(t_mini_data	*data, char	**args)
 {
 	int		i;
-	int		j;
 	int		exit_code;
 
 	i = 1;
 	exit_code = 0;
+	if (!args[1])
+		return (0); //TODO: print exported vars sorted alphabetically
 	while (args[i])
 	{
-		j = 0;
-		while (args[i][j] && (ft_isalnum(args[i][j]) || args[i][j] == '_'))
-			j++;
-		if (!args[i][j] || check_export_syntax(args[i]))
+		if (is_valid_var_name(args[i]))
 			handle_export_var(data, args[i]);
 		else
 		{
@@ -38,7 +36,7 @@ int	builtin_export(t_mini_data	*data, char	**args)
 		}
 		i++;
 	}
-	convert_env_list_to_array(data);
+	create_envp_array(data);
 	return (exit_code);
 }
 
@@ -48,7 +46,7 @@ static void	handle_export_var(t_mini_data *data, char *arg)
 	t_env	*tmp;
 
 	var.name = parse_env_var_name(data, arg);
-	if (check_export_syntax(arg))
+	if (is_valid_var_name(arg))
 	{
 		var.value = parse_env_var_value(data, arg);
 		set_env_var(data, var.name, var.value, SH_VAR);
@@ -56,7 +54,7 @@ static void	handle_export_var(t_mini_data *data, char *arg)
 	}
 	else
 	{
-		tmp = find_env_var(data->env, var.name);
+		tmp = get_env_var(data->env, var.name);
 		if (tmp)
 		{
 			var.value = safe_strdup(data, tmp->value);
@@ -109,7 +107,7 @@ char	*parse_env_var_value(t_mini_data	*data, const char	*str)
 	int	i;
 
 	i = 0;
-	while (str[i] != '=')
+	while (str[i] && str[i] != '=')
 		i++;
 	return (safe_substr(data, str, i + 1, ft_strlen(str) - (i + 1)));
 }

@@ -1,0 +1,21 @@
+|
+| echo
+echo |
+echo | | cat
+>
+<
+>>
+>>>
+echo >
+echo <
+echo >>
+echo > ./outfiles/file1 > ./outfiles/file2
+echo < ./outfiles/file1 < ./outfiles/file2
+echo >> ./outfiles/file1 >> ./outfiles/file2
+><
+<>
+>|
+<|
+echo hi | >
+echo hi | <
+cat < | >

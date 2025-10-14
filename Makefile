@@ -6,7 +6,7 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/09/30 18:52:41 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/10/14 19:45:21 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ NAME = minishell
 CC = cc
 CFLAGS = -g -Wall -Wextra -Werror -Iincludes -Ilibft/includes -fsanitize=address
 SRCS = 	srcs/main.c \
-		srcs/builtins/builtin_cd.c \
+srcs/builtins/builtin_cd.c \
 		srcs/builtins/builtin_echo.c \
 		srcs/builtins/builtin_env.c \
 		srcs/builtins/builtin_exit.c \
@@ -25,20 +25,24 @@ SRCS = 	srcs/main.c \
 		srcs/cleanup/cleanup.c \
 		srcs/environment/env_ops.c \
 		srcs/environment/env_utils.c \
+		srcs/executor/heredoc.c \
+		srcs/executor/executor.c \
+		srcs/executor/pipe_utils.c \
+		srcs/executor/redirections.c \
+		srcs/executor/exec_utils.c \
 		srcs/init/init_cwd.c \
+		srcs/init/init_exec.c \
 		srcs/init/init_home.c \
 		srcs/init/init_prompt.c \
 		srcs/init/init_shell.c \
 		srcs/list/list_append.c \
 		srcs/list/list_shift.c \
-		srcs/parser/parser_utils.c \
-		srcs/parser/parser.c \
 		srcs/safe_allocs/safe_alloc_str.c \
 		srcs/safe_allocs/safe_alloc.c \
 		srcs/safe_allocs/safe_pipops.c \
 		srcs/signals/signals.c \
-		srcs/tokenizer/tokenizer.c \
-		srcs/tokenizer/expansion.c \
+		srcs/tokenizer/new_tokenizer.c \
+		srcs/parser/new_parser.c \
 		srcs/debug.c
 OBJS = $(SRCS:.c=.o)
 DEBUG_OBJS = $(SRCS:.c=.debug.o)

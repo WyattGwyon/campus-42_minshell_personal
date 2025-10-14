@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/30 18:06:13 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 19:56:11 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,19 +50,46 @@
 # define MAGENTA     "\033[95m"   
 # define ORANGE      "\033[38;5;208m"
 
-# define MAX_TOKEN_LEN 8192
+# define MAX_TOKEN_LEN 128
 # define BUILTIN_NBR 9
 
 # define SH_PARAM 0
 # define SH_VAR 1
+
+typedef enum e_token_type
+{
+	TOKEN,
+	TOKEN_EXP,
+	INFILE_NM,
+	OUTFILE_NM,
+	HD_LIM,
+	HD_LIM_EXP,
+	REDIR_HD,
+	REDIR_INF,
+	REDIR_OUT_T,
+	REDIR_OUT_A,
+	PIPE
+}	t_tkn_tp;
 
 typedef enum e_tokenizer_states
 {
 	NORM,
 	IN_DB_QT,
 	IN_SG_QT,
-	HEREDOC_NEXT
 }	t_tknz_st;
+
+typedef enum e_expander_states
+{
+	EXP_ON,
+	EXP_OFF
+} t_exp_st;
+
+typedef enum e_heredoc_type
+{
+	NO_HDOC,
+	EXP_HDOC,
+	LIT_HDOC
+} t_hdoc_tp;
 
 typedef enum e_builtin
 {
@@ -94,6 +121,7 @@ typedef struct s_prompt_data
 typedef struct s_token_list
 {
 	char				*token;
+	t_tkn_tp			type;
 	struct s_token_list	*next;
 }	t_tkn;
 
@@ -103,7 +131,7 @@ typedef struct s_command_list
 	char					*infile;
 	char					**outfile;
 	int						*write_mode;
-	int						is_heredoc;
+	t_hdoc_tp				is_heredoc;
 	char					*cmd_path;
 	t_builtin				builtin;
 	struct s_command_list	*next;
@@ -125,18 +153,20 @@ typedef struct s_minishell_data
 {
 	t_prompt_d					prompt_d;
 	t_tkn						*tokens;
-	char						token_buffer[MAX_TOKEN_LEN];
+	char						*tkn_buffer;
+	size_t						buf_size;
 	t_cmd						*commands;
 	t_env						*env;
 	t_exec						exec;
 	char						**envp;
 	char						*cwd;
+	char						*oldpwd;
 	int							last_exit_code;	
 }	t_mini_data;
 
 extern volatile sig_atomic_t	g_last_signal;
-typedef int (*t_builtin_func)(t_mini_data *data, char **args);
 
+void        print_commands(t_cmd *cmd);
 void		refresh_prompt(t_mini_data	*data);
 void		find_shell_params_declarations(t_mini_data	*data);
 
@@ -156,7 +186,7 @@ void		init_exec(t_mini_data *data, t_exec *exec);
 // init_shell.c
 
 void				init_minishell_data(t_mini_data *data, char **envp);
-void			convert_env_list_to_array(t_mini_data *data);
+void				create_envp_array(t_mini_data *data);
 
 // init_cwd.c
 
@@ -169,16 +199,18 @@ void		handle_sigint(int sig);
 // tokenizer.c
 
 void		tokenizer(t_mini_data *data, char *str);
+void	new_tokenizer(t_mini_data	*data,	char	*input);
 
 // expansion.c
 
 void		expand_dollar(t_mini_data *data, char **str, char *token, int *i);
 int			is_metachar(unsigned char c);
 void		token_metachar(t_mini_data *data, char **str, int *state);
+void		new_token_metachar(t_mini_data	*data, char	**str);
+void		new_expand_tokens(t_mini_data	*data);
 
 // env_utils.c
 
-t_env		*find_env_var(t_env *env, const char *name);
 t_env		*create_env_var(t_mini_data *data,
 				const char *name, const char *value, int export);
 void		update_env_var_value(t_mini_data *data,
@@ -188,9 +220,10 @@ int			env_list_len(t_env *env);
 
 // env_ops.c
 
-int			set_env_var(t_mini_data *data, const char *name, const char *value, int export);
+int			set_env_var(t_mini_data *data, char *name, char *value, int export);
 int			unset_env_var(t_mini_data *data, const char *name);
-char		*get_env_var(t_env *env, char *name);
+t_env		*get_env_var(t_env *env, char *name);
+int			is_valid_var_name(char	*name);
 
 // builtin_exit.c
 
@@ -234,8 +267,29 @@ void		shift_command(t_cmd **commands);
 
 void		append_to_list(void **list_head,
 				void *new_node, size_t next_offset);
-void		append_token(t_mini_data *data, char *token);
+void		append_token(t_mini_data	*data, char	*token, t_tkn_tp tp);
 void		append_command(t_mini_data *data, t_cmd **cmd);
+
+// exec_utils.c
+
+t_builtin	is_cmd_builtin(const char *cmd);
+void		close_all_pipes(t_mini_data *data);
+void		free_all_pipes(t_mini_data *data);
+void		restore_std_fds(t_mini_data *data);
+void		close_fd_array(int *fd, int cmd_num);
+
+// redirections.c
+
+int			handle_redirections(t_mini_data *data, t_cmd *cmd, int i);
+void		handle_pipes(t_mini_data *data, int i);
+
+// executor.c
+
+void		execute_commands(t_mini_data *data);
+
+// heredoc.c
+
+void		process_heredocs(t_mini_data *data, t_exec *exec);
 
 // cleanup_utils.c
 
@@ -280,6 +334,7 @@ char		*safe_strjoin(t_mini_data *data, const char *s1, const char *s2);
 // parser.c
 
 void		parse_tokens(t_mini_data *data);
+void		new_parse_tokens(t_mini_data	*data);
 int			process_single_token(t_mini_data *data, t_cmd *cmd);
 
 // parser_utils.c
@@ -289,10 +344,5 @@ void		report_parser_syntax_error(t_mini_data *data);
 int			is_operator_token(char *token);
 void		add_curr_token_to_array(t_mini_data *data, char ***arr);
 int			is_pipe_token(char *token);
-
-//debug.c
-
-void		print_commands(t_cmd *cmd);
-void		print_tokens(t_mini_data *data);
 
 #endif

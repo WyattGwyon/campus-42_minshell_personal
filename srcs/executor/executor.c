@@ -1,0 +1,129 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   executor.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/13 19:02:25 by lde-medi          #+#    #+#             */
+/*   Updated: 2025/09/29 01:48:42 by lde-medi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <minishell.h>
+
+static void	fork_all_commands(t_mini_data	*data, t_cmd	*cmd);
+static void	child_process(t_mini_data	*data, t_cmd	*cmd, int i);
+static void	get_last_exit_code(t_mini_data	*data);
+static int	execute_builtin(t_mini_data	*data, t_cmd	*cmd, int i);
+
+void	execute_commands(t_mini_data	*data)
+{
+	t_cmd	*cmd;
+
+	if (data->commands)
+	{
+		init_exec(data, &data->exec);
+		if (!data->commands)
+		{
+			free_exec(data, &data->exec);
+			return ;
+		}
+		cmd = data->commands;
+		if (cmd && cmd->builtin && !cmd->next)
+			data->last_exit_code = execute_builtin(data, cmd, 0);
+		else
+		{
+			fork_all_commands(data, cmd);
+			close_all_pipes(data);
+			get_last_exit_code(data);
+			signal(SIGINT, handle_sigint);
+			restore_std_fds(data);
+		}
+		free_exec(data, &data->exec);
+	}
+}
+
+static void	fork_all_commands(t_mini_data	*data, t_cmd	*cmd)
+{
+	int	i;
+
+	i = 0;
+	signal(SIGINT, SIG_IGN);
+	while (i < data->exec.cmd_num && cmd)
+	{
+		data->exec.pid[i] = safe_fork(data);
+		if (data->exec.pid[i] == 0)
+			child_process(data, cmd, i);
+		i++;
+		cmd = cmd->next;
+	}
+}
+
+static void	child_process(t_mini_data	*data, t_cmd	*cmd, int i)
+{
+	signal(SIGQUIT, SIG_DFL);
+	signal(SIGINT, SIG_DFL);
+	handle_pipes(data, i);
+	if (cmd->builtin)
+	{
+		data->last_exit_code = execute_builtin(data, cmd, i);
+		clean_all_data(data);
+		exit(data->last_exit_code);
+	}
+	handle_redirections(data, cmd, i);
+	execvp(cmd->args[0], cmd->args);
+	clean_all_data(data);
+	exit(data->last_exit_code);
+}
+
+static void	get_last_exit_code(t_mini_data	*data)
+{
+	int		i;
+	int		status;
+
+	i = 0;
+	while (i < data->exec.cmd_num - 1)
+		waitpid(data->exec.pid[i++], &status, 0);
+	waitpid(data->exec.pid[i], &status, 0);
+	if (WIFSIGNALED(status))
+	{
+		if (WTERMSIG(status) == SIGINT)
+		{
+			data->last_exit_code = 130;
+			ft_printf("\n");
+		}
+		else if (WTERMSIG(status) == SIGQUIT)
+		{
+			data->last_exit_code = 131;
+			ft_dprintf(2, "Quit (core NOT dumped)\n");
+		}
+	}
+	else
+		data->last_exit_code = WEXITSTATUS(status);
+}
+
+static int	execute_builtin(t_mini_data	*data, t_cmd	*cmd, int i)
+{
+	int	exit_code;
+
+	if (!handle_redirections(data, cmd, i))
+		return (1);
+	if (cmd->builtin == NULCMD_BLTIN)
+		return (0);
+	if (cmd->builtin == CD_BLTIN)
+		exit_code = builtin_cd(data, cmd->args);
+	if (cmd->builtin == ECHO_BLTIN)
+		exit_code = builtin_echo(data, cmd->args);
+	if (cmd->builtin == ENV_BLTIN)
+		exit_code = builtin_env(data, cmd->args);
+	if (cmd->builtin == EXIT_BLTIN)
+		exit_code = builtin_exit(data, cmd->args);
+	if (cmd->builtin == EXPORT_BLTIN)
+		exit_code = builtin_export(data, cmd->args);
+	if (cmd->builtin == PWD_BLTIN)
+		exit_code = builtin_pwd(data, cmd->args);
+	if (cmd->builtin == UNSET_BLTIN)
+		exit_code = builtin_unset(data, cmd->args);
+	return (exit_code);
+}
