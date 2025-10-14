@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 03:00:21 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 20:21:08 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 20:25:44 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,6 @@ void	input_loop(t_mini_data	*data)
 		rl_event_hook=event;
 	while (1)
 	{
-		if (g_last_signal == SIGINT)
-		{
-			data->last_exit_code = 130;
-			g_last_signal = 0;
-		}
         if (isatty(STDIN_FILENO))
         {
             refresh_prompt(data);
@@ -41,11 +36,7 @@ void	input_loop(t_mini_data	*data)
             data->prompt_d.line = ft_get_next_line(0, 0);
 		if (!data->prompt_d.line)
 			break ;
-		if (g_last_signal == SIGINT)
-		{
-			data->last_exit_code = 130;
-			g_last_signal = 0;
-		}
+		check_if_sigint(data);
 		//tokenizer(data, data->prompt_d.line);
 		new_tokenizer(data, data->prompt_d.line);
 		//print_tokens(data); //debug

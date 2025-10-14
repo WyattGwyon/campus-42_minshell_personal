@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 19:56:11 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 20:24:30 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,6 +166,7 @@ typedef struct s_minishell_data
 
 extern volatile sig_atomic_t	g_last_signal;
 
+void		check_if_sigint(t_mini_data *data);
 void        print_commands(t_cmd *cmd);
 void		refresh_prompt(t_mini_data	*data);
 void		find_shell_params_declarations(t_mini_data	*data);
