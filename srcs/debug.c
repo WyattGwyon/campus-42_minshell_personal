@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 18:02:26 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 19:56:43 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 21:24:56 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -187,8 +187,8 @@ void print_commands(t_cmd *cmd)
         else
             printf(DIM "%s" DEFAULT "\n", get_builtin_name(current->builtin));
 
-        printf(CYAN "  ┣━ " DEFAULT "Is heredoc: %s%s" DEFAULT "\n", 
-            heredoc_color, current->is_heredoc ? "YES" : "NO");
+        printf(CYAN "  ┣━ " DEFAULT "Is heredoc: %s%d" DEFAULT "\n", 
+            heredoc_color, current->is_heredoc);
         
         printf(CYAN "  ┗━ " DEFAULT "Next command: ");
         if (current->next)

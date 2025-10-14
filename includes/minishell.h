@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 20:24:30 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 21:39:17 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,6 @@
 typedef enum e_token_type
 {
 	TOKEN,
-	TOKEN_EXP,
 	INFILE_NM,
 	OUTFILE_NM,
 	HD_LIM,
@@ -199,8 +198,7 @@ void		handle_sigint(int sig);
 
 // tokenizer.c
 
-void		tokenizer(t_mini_data *data, char *str);
-void	new_tokenizer(t_mini_data	*data,	char	*input);
+void		new_tokenizer(t_mini_data	*data,	char	*input);
 
 // expansion.c
 
@@ -340,10 +338,7 @@ int			process_single_token(t_mini_data *data, t_cmd *cmd);
 
 // parser_utils.c
 
-int			fill_single_command(t_mini_data *data, t_cmd *cmd);
 void		report_parser_syntax_error(t_mini_data *data);
-int			is_operator_token(char *token);
 void		add_curr_token_to_array(t_mini_data *data, char ***arr);
-int			is_pipe_token(char *token);
 
 #endif

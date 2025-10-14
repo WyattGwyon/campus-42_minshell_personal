@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:15:45 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/05 18:28:03 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/14 21:37:18 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,58 +39,27 @@ void	process_heredocs(t_mini_data	*data, t_exec *exec)
 	}
 }
 
-static int	heredoc_expansions(char	*lim)
-{
-	char	qt;
-
-	qt = 0;
-	if (!(*lim == '\'' || *lim == '\"'))
-		return (1);
-	else
-	{
-		qt = *lim;
-		while (*lim && *lim != qt)
-			lim++;
-		if (*lim == qt && !*lim + 1)
-			return (0);
-		else
-			return (1);
-	}
-}
-
 static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i)
 {
 	int		pid;
 	int		fd_hd;
-	char	*limit;
 	char	*hd_path;
 
 	pid = safe_fork(data);
-	int hd_exp = heredoc_expansions(cmd->infile);
 	hd_path = join_heredoc_path(data, i);
 	signal(SIGINT, SIG_IGN);
 	if (pid == 0)
 	{
 		signal(SIGINT, SIG_DFL);
-		if (hd_exp == 0)
-		{
-			limit = safe_strdup(data, cmd->infile + 1);
-			printf("\n%s <- LIMIT!\n", limit);
-			limit[ft_strlen(cmd->infile) - 2] = '\n';
-			printf("\n%s <- LIMIT!\n", limit);
-		}
-		else
-			limit = safe_strjoin(data, cmd->infile, "\n");
-		
 		fd_hd = open(hd_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 		if (fd_hd == -1)
 		{
 			ft_dprintf(2, "minishell: heredoc: %s\n", strerror(errno));
-			ft_multifree(3, &limit, &hd_path, &cmd->infile);
+			ft_multifree(2, &hd_path, &cmd->infile);
 			return ;
 		}
-		write_until_lim(data, fd_hd, limit, hd_exp);
-		ft_multifree(2, &limit, &hd_path);
+		write_until_lim(data, fd_hd, cmd->infile, cmd->is_heredoc == 2 ? 0 : 1);
+		ft_multifree(1, &hd_path);
 		clean_all_data(data);
 		exit(0);
 	}
@@ -153,8 +122,9 @@ static void	write_until_lim(t_mini_data *data, int fd, char	*lim, int exp)
 	char	*line;
 
 	write(1, "> ", 2);
+	char	*test = safe_strjoin(data, lim, "\n");
 	line = ft_get_next_line(0, 0);
-	while (ft_strcmp(line, lim) != 0)
+	while (line && ft_strcmp(line, test) != 0)
 	{
 		if (!exp)
 			ft_dprintf(fd, "%s", line);
@@ -167,7 +137,7 @@ static void	write_until_lim(t_mini_data *data, int fd, char	*lim, int exp)
 			break ;
 	}
 	ft_get_next_line(0, GNL_FLUSH);
-	if (line)
-		free(line);
+	ft_multifree(2, &line, &test);
 	close(fd);
 }
+
