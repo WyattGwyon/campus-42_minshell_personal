@@ -35,6 +35,7 @@ for test_file in ./test_cases/*; do
 		if [ "$(ls -A ./outfiles 2>/dev/null)" ]; then
             cp ./outfiles/* ./bash_outfiles/ 2>/dev/null || true
         fi
+		rm -rf ./outfiles/*
 		MINI_OUTPUT=$(echo -e "$COMMAND" | ../minishell 2> ./outfiles/error_mini)
 		MINI_EXIT_CODE=$?
 		ERROR_MINI=$(cat ./outfiles/error_mini 2>/dev/null | head -1 | grep -o '[^:]*$')
@@ -42,6 +43,7 @@ for test_file in ./test_cases/*; do
 		if [ "$(ls -A ./outfiles 2>/dev/null)" ]; then
             cp ./outfiles/* ./mini_outfiles/ 2>/dev/null || true
         fi
+		rm -rf ./outfiles/*
 		OUTFILES_DIFF=""
 		if [ -d "./mini_outfiles" ] && [ -d "./bash_outfiles" ]; then
 		    OUTFILES_DIFF=$(diff --brief ./mini_outfiles ./bash_outfiles 2>/dev/null)
