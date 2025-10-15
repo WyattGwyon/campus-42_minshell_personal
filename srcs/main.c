@@ -6,16 +6,11 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 03:00:21 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 21:28:07 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/15 03:37:14 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
-
-#define WELCOME_MSG "Exit the program by hitting ctrl+D on an empty prompt\n(can do ctrl+d twice on written prompt in debug mode, yes it is a bug.)\n"
-#define DEBUG_WELCOME "DEBUG mode on, be extra careful with your keystrokes\nmy custom readline function does not leak but only works properly\nif you write or delete with backspace, if you use\nthe arrow keys it will do all kinds of crazy things.\n"
-
-
 
 int event(void) {
 	return (0);

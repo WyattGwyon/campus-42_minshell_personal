@@ -43,7 +43,7 @@ for test_file in ./test_cases/*; do
 		if [ "$(ls -A ./outfiles 2>/dev/null)" ]; then
             cp ./outfiles/* ./mini_outfiles/ 2>/dev/null || true
         fi
-		rm -rf ./outfiles/*
+		rm -rf ./outfiles/* 
 		OUTFILES_DIFF=""
 		if [ -d "./mini_outfiles" ] && [ -d "./bash_outfiles" ]; then
 		    OUTFILES_DIFF=$(diff --brief ./mini_outfiles ./bash_outfiles 2>/dev/null)

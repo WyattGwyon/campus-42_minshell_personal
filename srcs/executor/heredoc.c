@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:15:45 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 21:37:18 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/15 01:04:04 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,10 +119,11 @@ static void	hd_write_expansions(t_mini_data *data, int fd, char	*line)
 
 static void	write_until_lim(t_mini_data *data, int fd, char	*lim, int exp)
 {
+	int		lines_n;
 	char	*line;
-
-	write(1, "> ", 2);
+	
 	char	*test = safe_strjoin(data, lim, "\n");
+	lines_n = 0;
 	line = ft_get_next_line(0, 0);
 	while (line && ft_strcmp(line, test) != 0)
 	{
@@ -131,10 +132,13 @@ static void	write_until_lim(t_mini_data *data, int fd, char	*lim, int exp)
 		else
 			hd_write_expansions(data, fd, line);
 		free(line);
-		write(1, "> ", 2);
 		line = ft_get_next_line(0, 0);
 		if (!line)
+		{
+			ft_dprintf(2, "minishell: here-document at line %d delimited by end-of-file (wanted `%s')\n", lines_n, lim);
 			break ;
+		}
+		lines_n++;
 	}
 	ft_get_next_line(0, GNL_FLUSH);
 	ft_multifree(2, &line, &test);

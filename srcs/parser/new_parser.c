@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 22:08:52 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 19:45:39 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/15 03:33:17 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -143,16 +143,73 @@ void	new_parse_tokens(t_mini_data	*data)
 	}
 }
 
-void	report_parser_syntax_error(t_mini_data	*data)
+static int	is_input_redir(t_tkn_tp type)
 {
-	if (data->tokens && data->tokens->type == PIPE)
+	return (type == REDIR_INF || type == REDIR_HD);
+}
+
+static int	is_output_redir(t_tkn_tp type)
+{
+	return (type == REDIR_OUT_A || type == REDIR_OUT_T);
+}
+
+static int	is_any_redir(t_tkn_tp type)
+{
+	return (is_input_redir(type) || is_output_redir(type));
+}
+
+static int	should_show_newline(t_tkn *curr, t_tkn *next)
+{
+	t_tkn	*next_next;
+
+	if (!next && is_any_redir(curr->type))
+		return (1);
+	if (!next)
+		return (0);
+	next_next = next->next;
+	if (curr->type == REDIR_OUT_T && next->type == PIPE && !next_next)
+		return (1);
+	if (curr->type == REDIR_INF && next->type == REDIR_OUT_T && !next_next)
+		return (1);
+	return (0);
+}
+
+static void	print_syntax_error(t_tkn *curr, t_tkn *next)
+{
+	t_tkn	*next_next;
+
+	if (curr && curr->type == PIPE)
 		ft_dprintf(2, "minishell: syntax error near unexpected token `%s'\n",
-			data->tokens->token);
-	else if (data->tokens && data->tokens->next)
-		ft_dprintf(2, "minishell: syntax error near unexpected token `%s'\n",
-			(data->tokens)->next->token);
+			curr->token);
+	else if (!curr)
+		ft_dprintf(2, "minishell: syntax error: unexpected end of file\n");
+	else if (should_show_newline(curr, next))
+		ft_dprintf(2, "minishell: syntax error near unexpected token `newline'\n");
+	else if (next)
+	{
+		next_next = next->next;
+		if (is_output_redir(curr->type) && next->type == PIPE 
+			&& next_next && new_is_operator_token(next_next->type))
+			ft_dprintf(2, "minishell: syntax error near unexpected token `%s'\n",
+				next_next->token);
+		else
+			ft_dprintf(2, "minishell: syntax error near unexpected token `%s'\n",
+				next->token);
+	}
 	else
 		ft_dprintf(2, "minishell: syntax error near unexpected token `newline'\n");
+}
+
+void	report_parser_syntax_error(t_mini_data *data)
+{
+	t_tkn	*curr;
+	t_tkn	*next;
+
+	curr = data->tokens;
+	next = NULL;
+	if (curr)
+		next = curr->next;
+	print_syntax_error(curr, next);
 	data->last_exit_code = 2;
 	free_cmd_list(&data->commands);
 	free_tokens_list(&data->tokens);
