@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 03:00:21 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/15 03:37:14 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/15 05:05:35 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int event(void) {
 void	input_loop(t_mini_data	*data)
 {
 	if (isatty(STDIN_FILENO))
-		rl_event_hook=event;
+		rl_event_hook = event;
 	while (1)
 	{
         if (isatty(STDIN_FILENO))

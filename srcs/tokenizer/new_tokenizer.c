@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 05:01:03 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/13 17:04:50 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/15 06:23:55 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ void    new_token_normal(t_mini_data *data, char **str, t_tknz_st state)
         data->tkn_buffer[len++] = **str;
         (*str)++;
     }
-    if (data->tkn_buffer[0])
+    if (data->tkn_buffer[0] && state == NORM)
     {
         tmp = safe_strdup(data, data->tkn_buffer);
         append_token(data, tmp, get_token_type(data->tokens, tmp, state));
@@ -99,8 +99,34 @@ void	new_token_metachar(t_mini_data	*data, char	**str)
 	}
 }
 
+int	find_unclosed_quotes(char	*input)
+{
+	t_tknz_st state;
+	bool	has_quote;
+
+	state = NORM;
+	has_quote = false;
+	while (*input)
+	{
+		if (*input == '"' || *input == '\'')
+			has_quote = true;
+		handle_quote_transitions(&input, &state);
+		input++;
+	}
+	if (has_quote && state != NORM)
+		return (1);
+	else
+		return (0);
+}
+
 void	new_tokenizer(t_mini_data	*data,	char	*input)
 {
+	if (find_unclosed_quotes(input))
+	{
+		ft_dprintf(2, "minishell: syntax error: unclosed quote.\n");
+		data->last_exit_code = 2;
+		return ;
+	}
 	while (*input)
 	{
 		if (ft_isspace(*input))
