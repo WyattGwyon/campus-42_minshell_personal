@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:37:56 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 19:39:40 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/15 07:42:28 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,9 @@ int	builtin_cd(t_mini_data	*data, char	**args)
 	}
 	else
 	{
-		if (cd_try_directory(args[1]))
-			return (1);
+		if (args[1][0])
+			if (cd_try_directory(args[1]))
+				return (1);
 	}
 	refresh_pwd(data);
 	return (0);

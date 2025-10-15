@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 22:08:52 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/15 03:33:17 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/15 07:24:14 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ int	new_process_single_token(t_mini_data	*data, t_cmd *cmd)
 		return (handle_output_redirection(data, cmd));
 	else
 	{
-		if (*data->tokens->token)
+		if (data->tokens->token)
 			add_curr_token_to_array(data, &cmd->args);
 		return (1);
 	}

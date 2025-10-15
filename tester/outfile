@@ -1,0 +1,1413 @@
+
+[0;34m[[1;33m Executing tests [0;36m./test_cases/builtins [0;34m][0m
+
+[0;34m[[1;33mTest [0;36m#1:[0m pwd[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#2:[0m pwd | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#3:[0m pwd | grep /[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#4:[0m pwd | wc -l[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#5:[0m pwd > /tmp/pwd_out.txt[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#6:[0m pwd | cat | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#7:[0m pwd /tmp[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#8:[0m pwd pwd[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#9:[0m pwd < /dev/null[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#10:[0m pwd > /dev/null[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#11:[0m pwd | [0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#12:[0m pwd >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#13:[0m cd .[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#14:[0m cd ..[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#15:[0m cd ../..[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#16:[0m cd ./test[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#17:[0m cd ./nonexistent[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#18:[0m cd ././.[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#19:[0m cd ./../.[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#20:[0m cd ../../../../../../[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#21:[0m cd ...[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#22:[0m cd ....[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#23:[0m cd ./.[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#24:[0m cd ../.[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#25:[0m cd ./../test/dir[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#26:[0m cd ./././././.[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#27:[0m cd /nonexistent[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#28:[0m cd /tmp/nonexistent[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#29:[0m cd ./missing/dir[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#30:[0m cd ././missing[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#31:[0m cd[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#32:[0m cd ""[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#33:[0m cd ''[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#34:[0m cd . | echo test[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#35:[0m cd ..[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#36:[0m cd . < /dev/null[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#37:[0m cd >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#38:[0m cd cd[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#39:[0m cd /absolute/path[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#40:[0m echo hello[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#41:[0m echo -n hello[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#42:[0m echo -n[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#43:[0m echo -n -n test[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#44:[0m echo -n "test with spaces"[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#45:[0m echo test1 test2 test3[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#46:[0m echo -n hello world[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#47:[0m echo -n "hello" "world"[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#48:[0m echo[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#49:[0m echo ""[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#50:[0m echo -n ""[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#51:[0m echo -n -n[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#52:[0m echo -n -n -n[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#53:[0m echo test[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#54:[0m echo "test"[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#55:[0m echo 'test'[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#56:[0m echo "multiple words here"[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#57:[0m echo    multiple     spaces[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#58:[0m echo -n -n -n -n test[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#59:[0m echo -n -n -n -n -n[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#60:[0m echo -N test[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#61:[0m echo -ntest[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#62:[0m echo test test test test[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#63:[0m echo -n -n[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#64:[0m echo -n ""  -n[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#65:[0m echo echo[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#66:[0m echo test | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#67:[0m echo -n test | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#68:[0m echo hello | grep hello[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#69:[0m echo hello | wc -w[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#70:[0m echo test > /tmp/test.txt[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#71:[0m echo -n output > /tmp/out.txt[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#72:[0m echo test > /dev/null[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#73:[0m echo error[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#74:[0m echo test < /dev/null[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#75:[0m echo -n | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#76:[0m echo | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#77:[0m echo | cat | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#78:[0m echo | | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#79:[0m echo >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#80:[0m export VAR=value[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#81:[0m export PATH=/usr/bin[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#82:[0m export TEST="hello world"[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#83:[0m export EMPTY=[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#84:[0m export NO_EQUAL[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#85:[0m export ""[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#86:[0m export =value[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#87:[0m export 123VAR=test[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#88:[0m export _VAR=test[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#89:[0m export VAR="quotes and spaces"[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#90:[0m export VAR=val1 VAR2=val2[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#91:[0m export MULTI="test" ANOTHER=value[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#92:[0m export TEST[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#93:[0m export TEST=[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#94:[0m export A= B= C=[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#95:[0m export VAR='single quotes'[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#96:[0m export 123=value[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#97:[0m export TEST=value[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#98:[0m export VAR value[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#99:[0m export A=1 B=2 C=3[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#100:[0m export VAR[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#101:[0m export VAR VAR2[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#102:[0m export TEST=value | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#103:[0m export TEST=value[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#104:[0m export export[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#105:[0m export >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#106:[0m env[0;34m][0m
+[0;31m✗[0m Output FAIL
+  Bash: HOSTNAME=baf52e0d2be9
+PWD=/app/tester
+_=/usr/bin/env
+HOME=/root
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+LESSCLOSE=/usr/bin/lesspipe %s %s
+TERM=xterm
+LESSOPEN=| /usr/bin/lesspipe %s
+SHLVL=2
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+OLDPWD=/app
+  Mini: HOSTNAME=HOSTNAME
+PWD=PWD
+HOME=HOME
+LS_COLORS=LS_COLORS
+LESSCLOSE=LESSCLOSE
+TERM=TERM
+LESSOPEN=LESSOPEN
+SHLVL=SHLVL
+PATH=PATH
+OLDPWD=OLDPWD
+_=_
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;31mFAILED[0m
+[0;34m[[1;33mTest [0;36m#107:[0m env | head -5[0;34m][0m
+[0;31m✗[0m Output FAIL
+  Bash: HOSTNAME=baf52e0d2be9
+PWD=/app/tester
+_=/usr/bin/env
+HOME=/root
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+  Mini: HOSTNAME=HOSTNAME
+PWD=PWD
+HOME=HOME
+LS_COLORS=LS_COLORS
+LESSCLOSE=LESSCLOSE
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;31mFAILED[0m
+[0;34m[[1;33mTest [0;36m#108:[0m env | grep PATH[0;34m][0m
+[0;31m✗[0m Output FAIL
+  Bash: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  Mini: PATH=PATH
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;31mFAILED[0m
+[0;34m[[1;33mTest [0;36m#109:[0m env | wc -l[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#110:[0m env | cat[0;34m][0m
+[0;31m✗[0m Output FAIL
+  Bash: HOSTNAME=baf52e0d2be9
+PWD=/app/tester
+_=/usr/bin/env
+HOME=/root
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+LESSCLOSE=/usr/bin/lesspipe %s %s
+TERM=xterm
+LESSOPEN=| /usr/bin/lesspipe %s
+SHLVL=1
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+OLDPWD=/app
+  Mini: HOSTNAME=HOSTNAME
+PWD=PWD
+HOME=HOME
+LS_COLORS=LS_COLORS
+LESSCLOSE=LESSCLOSE
+TERM=TERM
+LESSOPEN=LESSOPEN
+SHLVL=SHLVL
+PATH=PATH
+OLDPWD=OLDPWD
+_=_
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;31mFAILED[0m
+[0;34m[[1;33mTest [0;36m#111:[0m env > /tmp/env_out.txt[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#112:[0m env | head -1[0;34m][0m
+[0;31m✗[0m Output FAIL
+  Bash: HOSTNAME=baf52e0d2be9
+  Mini: HOSTNAME=HOSTNAME
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;31mFAILED[0m
+[0;34m[[1;33mTest [0;36m#113:[0m env | tail -1[0;34m][0m
+[0;31m✗[0m Output FAIL
+  Bash: OLDPWD=/app
+  Mini: _=_
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;31mFAILED[0m
+[0;34m[[1;33mTest [0;36m#114:[0m env | grep USER[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#115:[0m env | grep -v PATH[0;34m][0m
+[0;31m✗[0m Output FAIL
+  Bash: HOSTNAME=baf52e0d2be9
+PWD=/app/tester
+_=/usr/bin/env
+HOME=/root
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+LESSCLOSE=/usr/bin/lesspipe %s %s
+TERM=xterm
+LESSOPEN=| /usr/bin/lesspipe %s
+SHLVL=1
+OLDPWD=/app
+  Mini: HOSTNAME=HOSTNAME
+PWD=PWD
+HOME=HOME
+LS_COLORS=LS_COLORS
+LESSCLOSE=LESSCLOSE
+TERM=TERM
+LESSOPEN=LESSOPEN
+SHLVL=SHLVL
+OLDPWD=OLDPWD
+_=_
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;31mFAILED[0m
+[0;34m[[1;33mTest [0;36m#116:[0m env | cat | cat[0;34m][0m
+[0;31m✗[0m Output FAIL
+  Bash: HOSTNAME=baf52e0d2be9
+PWD=/app/tester
+_=/usr/bin/env
+HOME=/root
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+LESSCLOSE=/usr/bin/lesspipe %s %s
+TERM=xterm
+LESSOPEN=| /usr/bin/lesspipe %s
+SHLVL=1
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+OLDPWD=/app
+  Mini: HOSTNAME=HOSTNAME
+PWD=PWD
+HOME=HOME
+LS_COLORS=LS_COLORS
+LESSCLOSE=LESSCLOSE
+TERM=TERM
+LESSOPEN=LESSOPEN
+SHLVL=SHLVL
+PATH=PATH
+OLDPWD=OLDPWD
+_=_
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;31mFAILED[0m
+[0;34m[[1;33mTest [0;36m#117:[0m env | grep TEST | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#118:[0m env env[0;34m][0m
+[0;31m✗[0m Output FAIL
+  Bash: HOSTNAME=baf52e0d2be9
+PWD=/app/tester
+_=/usr/bin/env
+HOME=/root
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+LESSCLOSE=/usr/bin/lesspipe %s %s
+TERM=xterm
+LESSOPEN=| /usr/bin/lesspipe %s
+SHLVL=2
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+OLDPWD=/app
+  Mini: 
+[0;31m✗[0m Exit code FAIL (mini:1 bash:0)
+[1;33m![0m Stderr DIFF!
+  Bash: 
+  Mini:  too many arguments
+[0;32m✓[0m Outfiles OK
+[0;31mFAILED[0m
+[0;34m[[1;33mTest [0;36m#119:[0m unset PATH[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#120:[0m unset HOME[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#121:[0m unset NONEXISTENT[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#122:[0m unset VAR1 VAR2 VAR3[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#123:[0m unset _VAR[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#124:[0m unset 123[0;34m][0m
+[0;32m✓[0m Output OK
+[0;31m✗[0m Exit code FAIL (mini:1 bash:0)
+[1;33m![0m Stderr DIFF!
+  Bash: 
+  Mini:  not a valid identifier
+[0;32m✓[0m Outfiles OK
+[0;31mFAILED[0m
+[0;34m[[1;33mTest [0;36m#125:[0m unset ""[0;34m][0m
+[0;32m✓[0m Output OK
+[0;31m✗[0m Exit code FAIL (mini:1 bash:0)
+[1;33m![0m Stderr DIFF!
+  Bash: 
+  Mini:  not a valid identifier
+[0;32m✓[0m Outfiles OK
+[0;31mFAILED[0m
+[0;34m[[1;33mTest [0;36m#126:[0m unset TEST TEST2 TEST3[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#127:[0m unset[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#128:[0m unset A B C D E F[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#129:[0m unset X Y Z[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#130:[0m unset VAR | echo test[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#131:[0m unset unset[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#132:[0m exit[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#133:[0m exit 0[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#134:[0m exit 1[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#135:[0m exit 42[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (42)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#136:[0m exit 127[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (127)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#137:[0m exit 255[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (255)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#138:[0m exit -1[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (255)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#139:[0m exit 999[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (231)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#140:[0m exit 256[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#141:[0m exit 2147483647[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (255)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#142:[0m exit abc[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#143:[0m exit "0"[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#144:[0m exit ''[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#145:[0m exit "36"[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (36)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#146:[0m exit test[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#147:[0m exit exit[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33m Executing tests [0;36m./test_cases/syntax [0;34m][0m
+
+[0;34m[[1;33mTest [0;36m#148:[0m |[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#149:[0m | echo[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#150:[0m echo |[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#151:[0m echo | | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#152:[0m >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#153:[0m <[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#154:[0m >>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#155:[0m >>>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#156:[0m echo >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#157:[0m echo <[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#158:[0m echo >>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#159:[0m echo > ./outfiles/file1 > ./outfiles/file2[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#160:[0m echo < ./outfiles/file1 < ./outfiles/file2[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (1)
+[1;33m![0m Stderr DIFF!
+  Bash:  No such file or directory
+  Mini:  ./outfiles/file2
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#161:[0m echo >> ./outfiles/file1 >> ./outfiles/file2[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#162:[0m ><[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#163:[0m <>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#164:[0m >|[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#165:[0m <|[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#166:[0m echo hi | >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#167:[0m echo hi | <[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#168:[0m cat < | >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#169:[0m <<[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#170:[0m << |[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#171:[0m echo << delimiter |[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[1;33m![0m Stderr DIFF!
+  Bash:  here-document at line 1 delimited by end-of-file (wanted `delimiter')
+  Mini:  unexpected end of file
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#172:[0m << <[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#173:[0m << >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#174:[0m << <<[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#175:[0m >>><[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#176:[0m >><[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#177:[0m < ><[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#178:[0m < >>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#179:[0m >>|[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#180:[0m <|[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#181:[0m | | | echo[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#182:[0m echo | | |[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#183:[0m >>< >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#184:[0m > > >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#185:[0m < < <[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#186:[0m >> >> >>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#187:[0m | >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#188:[0m | <[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#189:[0m | >>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#190:[0m | <<[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#191:[0m > | echo[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#192:[0m < | cat[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#193:[0m >> | ls[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#194:[0m << EOF | pwd[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (0)
+[1;33m![0m Stderr DIFF!
+  Bash:  here-document at line 1 delimited by end-of-file (wanted `EOF')
+  Mini: 
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#195:[0m >< file[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#196:[0m echo > file > >[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#197:[0m cat < file < <[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#198:[0m ls >> file >> >>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#199:[0m |>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#200:[0m |<[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#201:[0m |>>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#202:[0m |<<[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#203:[0m echo>|[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#204:[0m cat<|[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#205:[0m ls>>|[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#206:[0m >|>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#207:[0m <|<[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#208:[0m >>>>>[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#209:[0m <<<<<[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#210:[0m echo | | | | |[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#211:[0m > > > > > file[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#212:[0m < < < < < file[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+[0;34m[[1;33mTest [0;36m#213:[0m >> >> >> >> >> file[0;34m][0m
+[0;32m✓[0m Output OK
+[0;32m✓[0m Exit code OK (2)
+[0;32m✓[0m Stderr OK
+[0;32m✓[0m Outfiles OK
+[0;32mPASSED[0m
+
+Tested:  213
+[0;32mPass: 202[0m
+[0;31mFail: 11[0m
