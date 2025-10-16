@@ -103,19 +103,18 @@ export TEST=value | cat
 export TEST=value
 export export
 export >
-env | grep -v _=
-env | grep -v _= | head -5
-env | grep PATH
+env | grep -v _= | sort
+env | grep -v _= | head -5 | sort
+env | grep PATH 
 env | wc -l
-env | cat | grep -v _=
+env | cat | grep -v _= | sort
 env > /tmp/env_out.txt
-env | head -1
+env | head -1 
 env | grep -v _= | head -5
 env | grep USER
-env | grep -v _=
-env | cat | cat | grep -v _=
+env | cat | cat | grep -v _= | sort
 env | grep TEST | cat
-env env | grep -v _=
+env env | grep -v _= | sort
 unset PATH
 unset HOME
 unset NONEXISTENT

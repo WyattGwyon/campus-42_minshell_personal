@@ -6,7 +6,7 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/10/16 08:21:38 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/10/17 01:53:39 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -46,6 +46,8 @@ srcs/builtins/builtin_cd.c \
 		srcs/tokenizer/expansion.c \
 		srcs/tokenizer/params.c \
 		srcs/parser/new_parser.c \
+		srcs/parser/parser_utils.c \
+		srcs/parser/parser_utils_revenge.c \
 		srcs/debug.c
 OBJS = $(SRCS:.c=.o)
 DEBUG_OBJS = $(SRCS:.c=.debug.o)
