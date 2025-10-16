@@ -6,13 +6,13 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/10/14 19:45:21 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/10/16 04:03:09 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
 CC = cc
-CFLAGS = -g -Wall -Wextra -Werror -Iincludes -Ilibft/includes -fsanitize=address
+CFLAGS = -g3 -Wall -Wextra -Werror -Iincludes -Ilibft/includes -fsanitize=address
 SRCS = 	srcs/main.c \
 srcs/builtins/builtin_cd.c \
 		srcs/builtins/builtin_echo.c \

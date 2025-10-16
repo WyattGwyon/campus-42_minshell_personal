@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 20:21:53 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 19:33:33 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 04:05:49 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,10 @@ static void	init_environment_from_envp(t_mini_data	*data, char	**envp)
 {
 	char	*env_var;
 	char	*name;
+	char	*shlvl;
 	char	*value;
 	
+	shlvl = NULL;
 	if (!envp)
 		return ;
 	while (*envp)
@@ -39,10 +41,15 @@ static void	init_environment_from_envp(t_mini_data	*data, char	**envp)
 		env_var = safe_strdup(data, *envp);
 		name = ft_strtok(env_var, "=");
 		value = ft_strtok(NULL, "");
+		if (ft_strcmp(name, "SHLVL") == 0)
+		{
+			shlvl = ft_itoa(ft_atoi(value) + 1);
+			value = shlvl;
+		}
 		if (!value)
-			value = "";
+		value = "";
 		set_env_var(data, name, value, SH_VAR);
-		free(env_var);
+		ft_multifree(2, &env_var, &shlvl);
 		envp++;
 	}
 }
