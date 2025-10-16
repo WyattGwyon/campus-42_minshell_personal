@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:37:56 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/16 05:41:43 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 18:08:09 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ static int	calc_argc(char	**args)
 
 static	int	cd_try_directory(char	*dir)
 {
-	if (check_directory_perm_access(dir) != 0)
+	if (check_directory_perm_access(dir) == 0)
 	{
 		if (chdir(dir) == -1)
 		{
@@ -80,6 +80,8 @@ static	int	cd_try_directory(char	*dir)
 			return (1);
 		}
 	}
+	else
+		return (1);
 	return (0);
 }
 
