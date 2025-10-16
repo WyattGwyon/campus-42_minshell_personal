@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 22:08:52 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/15 07:24:14 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 04:20:25 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,6 +141,7 @@ void	new_parse_tokens(t_mini_data	*data)
 		if (!data->tokens || data->tokens->type == PIPE)
 			return (report_parser_syntax_error(data));
 	}
+	find_shell_params_declarations(data);
 }
 
 static int	is_input_redir(t_tkn_tp type)

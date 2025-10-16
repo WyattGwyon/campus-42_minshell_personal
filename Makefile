@@ -6,7 +6,7 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/10/16 04:03:09 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/10/16 04:19:36 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,6 +42,7 @@ srcs/builtins/builtin_cd.c \
 		srcs/safe_allocs/safe_pipops.c \
 		srcs/signals/signals.c \
 		srcs/tokenizer/new_tokenizer.c \
+		srcs/tokenizer/params.c \
 		srcs/parser/new_parser.c \
 		srcs/debug.c
 OBJS = $(SRCS:.c=.o)
