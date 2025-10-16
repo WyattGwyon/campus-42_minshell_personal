@@ -6,11 +6,13 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 22:08:52 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/16 04:20:25 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 07:08:22 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
+
+#define SYNTAX_ERR "minishell: syntax error"
 
 static void	add_outfile_write_mode(t_mini_data	*data, int	**arr, int mode)
 {
@@ -119,7 +121,6 @@ int	new_fill_single_command(t_mini_data	*data, t_cmd *cmd)
 	return (1);
 }
 
-
 void	new_parse_tokens(t_mini_data	*data)
 {
 	t_cmd	*new;
@@ -180,25 +181,25 @@ static void	print_syntax_error(t_tkn *curr, t_tkn *next)
 	t_tkn	*next_next;
 
 	if (curr && curr->type == PIPE)
-		ft_dprintf(2, "minishell: syntax error near unexpected token `%s'\n",
+		ft_dprintf(2, SYNTAX_ERR " near unexpected token `%s'\n",
 			curr->token);
 	else if (!curr)
-		ft_dprintf(2, "minishell: syntax error: unexpected end of file\n");
+		ft_dprintf(2, SYNTAX_ERR ": unexpected end of file\n");
 	else if (should_show_newline(curr, next))
-		ft_dprintf(2, "minishell: syntax error near unexpected token `newline'\n");
+		ft_dprintf(2, SYNTAX_ERR" near unexpected token `newline'\n");
 	else if (next)
 	{
 		next_next = next->next;
-		if (is_output_redir(curr->type) && next->type == PIPE 
+		if (is_output_redir(curr->type) && next->type == PIPE
 			&& next_next && new_is_operator_token(next_next->type))
-			ft_dprintf(2, "minishell: syntax error near unexpected token `%s'\n",
+			ft_dprintf(2, SYNTAX_ERR " near unexpected token `%s'\n",
 				next_next->token);
 		else
-			ft_dprintf(2, "minishell: syntax error near unexpected token `%s'\n",
+			ft_dprintf(2, SYNTAX_ERR " near unexpected token `%s'\n",
 				next->token);
 	}
 	else
-		ft_dprintf(2, "minishell: syntax error near unexpected token `newline'\n");
+		ft_dprintf(2, SYNTAX_ERR " error near unexpected token `newline'\n");
 }
 
 void	report_parser_syntax_error(t_mini_data *data)

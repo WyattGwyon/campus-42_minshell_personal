@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/15 07:12:36 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 08:25:19 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,6 +170,10 @@ void        print_commands(t_cmd *cmd);
 void 		print_tokens(t_mini_data *data);
 void		refresh_prompt(t_mini_data	*data);
 void		find_shell_params_declarations(t_mini_data	*data);
+void		copy_var_to_token(t_mini_data	*data,
+				char	**str, size_t *buf_size, size_t *len);
+void		realloc_buffer(t_mini_data	*data, size_t *buf_size, size_t len);
+t_tkn_tp	get_token_type(t_tkn	*prev_tkn, char	*curr_tkn, int state);
 
 // init_prompt.c
 
@@ -199,14 +203,9 @@ void		handle_sigint(int sig);
 
 // tokenizer.c
 
-void		new_tokenizer(t_mini_data	*data,	char	*input);
+void		tokenizer(t_mini_data	*data,	char	*input);
 
-// expansion.c
-
-void		expand_dollar(t_mini_data *data, char **str, char *token, int *i);
 int			is_metachar(unsigned char c);
-void		token_metachar(t_mini_data *data, char **str, int *state);
-void		new_token_metachar(t_mini_data	*data, char	**str);
 void		new_expand_tokens(t_mini_data	*data);
 
 // env_utils.c

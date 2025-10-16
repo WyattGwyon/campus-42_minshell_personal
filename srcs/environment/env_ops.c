@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:51:12 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/13 06:21:58 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 05:42:33 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,11 +71,11 @@ static void	remove_env_node(t_mini_data	*data, t_env	*current, t_env	*prev)
 
 int	is_valid_var_name(char	*name)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (!name || !name[0] || name[0] == '=')
-        return (0);
+		return (0);
 	if (!ft_isalpha(name[i]) && name[i] != '_')
 		return (0);
 	i++;

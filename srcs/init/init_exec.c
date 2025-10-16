@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:37:12 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/05 18:52:00 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 07:30:46 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static char	**get_all_paths(t_mini_data	*data)
 	var = get_env_var(data->env, "PATH");
 	if (!var || !var->value)
 	{
-		all_paths = safe_calloc(data, 1, sizeof(char	*));
+		all_paths = safe_calloc(data, 1, sizeof(char *));
 		return (all_paths);
 	}
 	else

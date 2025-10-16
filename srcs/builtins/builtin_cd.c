@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:37:56 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/15 07:42:28 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 05:41:43 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,4 +101,3 @@ static int	check_directory_perm_access(char	*dir)
 				"Permission denied\n", dir), 1);
 	return (0);
 }
-

@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 14:47:49 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/13 05:34:30 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 06:02:19 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void		set_shell_params(t_mini_data	*data, t_cmd	*cmd);
 void	find_shell_params_declarations(t_mini_data	*data)
 {
 	t_cmd	*cmd;
-	int 	i;
+	int		i;
 
 	cmd = data->commands;
 	while (cmd)
@@ -35,12 +35,12 @@ void	find_shell_params_declarations(t_mini_data	*data)
 	}
 }
 
-static int		count_args(char	**args)
+static int	count_args(char	**args)
 {
 	int	len;
-	
+
 	len = 0;
-	while(args[len])
+	while (args[len])
 		len++;
 	return (len);
 }
@@ -48,7 +48,7 @@ static int		count_args(char	**args)
 static void	realloc_cmd_args(t_mini_data	*data, t_cmd *cmd, int i)
 {
 	char	**new_args;
-	int j;
+	int		j;
 
 	j = 0;
 	new_args = safe_calloc(data, count_args(cmd->args) - i + 1, sizeof(char *));
@@ -78,4 +78,3 @@ static void	set_shell_params(t_mini_data	*data, t_cmd	*cmd)
 	}
 	cmd->builtin = is_cmd_builtin(cmd->args[0]);
 }
-

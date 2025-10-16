@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:37:22 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/15 07:28:44 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 05:49:23 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,22 +41,18 @@ int	builtin_echo(t_mini_data	*data, char	**args)
 	int	newline;
 
 	(void)data;
-	i = 1;
+	i = 0;
 	newline = 1;
 	flag = 0;
-	while (args[i])
+	while (args[++i])
 	{
 		if (check_flag(args[i]) && flag == 0)
-		{
 			newline = 0;
-			i++;
-		}
 		else
 		{
 			flag = 1;
 			ft_printf("%s", args[i]);
-			i++;
-			if (args[i])
+			if (args[i + 1])
 				ft_printf(" ");
 		}
 	}

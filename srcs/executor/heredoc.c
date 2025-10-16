@@ -6,11 +6,14 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:15:45 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/15 01:04:04 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 07:22:33 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
+
+#define EOF_WARN_1 "minishell: here-document at line %d"
+#define EOF_WARN_2 " delimited by end-of-file (wanted `%s')\n"
 
 static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i);
 static char	*join_heredoc_path(t_mini_data	*data, int i);
@@ -58,7 +61,10 @@ static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i)
 			ft_multifree(2, &hd_path, &cmd->infile);
 			return ;
 		}
-		write_until_lim(data, fd_hd, cmd->infile, cmd->is_heredoc == 2 ? 0 : 1);
+		if (cmd->is_heredoc == LIT_HDOC)
+			write_until_lim(data, fd_hd, cmd->infile, 0);
+		else
+			write_until_lim(data, fd_hd, cmd->infile, 1);
 		ft_multifree(1, &hd_path);
 		clean_all_data(data);
 		exit(0);
@@ -121,11 +127,12 @@ static void	write_until_lim(t_mini_data *data, int fd, char	*lim, int exp)
 {
 	int		lines_n;
 	char	*line;
-	
-	char	*test = safe_strjoin(data, lim, "\n");
+	char	*n_lim;
+
+	n_lim = safe_strjoin(data, lim, "\n");
 	lines_n = 0;
 	line = ft_get_next_line(0, 0);
-	while (line && ft_strcmp(line, test) != 0)
+	while (line && ft_strcmp(line, n_lim) != 0)
 	{
 		if (!exp)
 			ft_dprintf(fd, "%s", line);
@@ -135,13 +142,12 @@ static void	write_until_lim(t_mini_data *data, int fd, char	*lim, int exp)
 		line = ft_get_next_line(0, 0);
 		if (!line)
 		{
-			ft_dprintf(2, "minishell: here-document at line %d delimited by end-of-file (wanted `%s')\n", lines_n, lim);
+			ft_dprintf(2, EOF_WARN_1 EOF_WARN_2, lines_n, lim);
 			break ;
 		}
 		lines_n++;
 	}
 	ft_get_next_line(0, GNL_FLUSH);
-	ft_multifree(2, &line, &test);
+	ft_multifree(2, &line, &n_lim);
 	close(fd);
 }
-

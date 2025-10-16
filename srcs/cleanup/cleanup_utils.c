@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 23:52:50 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/13 04:44:24 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 05:41:55 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,8 @@ void	free_cmd(t_cmd	**cmd)
 {
 	free_array((*cmd)->outfile);
 	free_array((*cmd)->args);
-	ft_multifree(4, &(*cmd)->infile, &(*cmd)->write_mode, &(*cmd)->cmd_path, cmd);
+	ft_multifree(4, &(*cmd)->infile, &(*cmd)->write_mode,
+		&(*cmd)->cmd_path, cmd);
 }
 
 void	free_exec(t_mini_data	*data, t_exec	*exec)
