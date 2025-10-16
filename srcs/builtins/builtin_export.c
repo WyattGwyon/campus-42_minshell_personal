@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:40:12 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 19:37:22 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/16 04:17:17 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static void	handle_export_var(t_mini_data *data, char *arg)
 	t_env	*tmp;
 
 	var.name = parse_env_var_name(data, arg);
-	if (is_valid_var_name(arg))
+	if (ft_strchr(arg, '='))
 	{
 		var.value = parse_env_var_value(data, arg);
 		set_env_var(data, var.name, var.value, SH_VAR);
