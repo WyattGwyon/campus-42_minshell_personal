@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 03:52:38 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/17 03:55:11 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/17 07:47:38 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,21 +39,29 @@ static void	sort_env(char	**env)
 
 void	print_sorted_env(t_mini_data	*data)
 {
-	int		len;
+	t_env	*tmp;
+	int		i;
 	char	**list;
 
-	while (data->envp[len])
-		len++;
-	list = safe_calloc(data, len + 1, sizeof(char *));
-	len = 0;
-	while (data->envp[len])
+	list = safe_calloc(data, env_list_len(data->env) + 1, sizeof(char *));
+	i = 0;
+	tmp = data->env;
+	while (tmp)
 	{
-		list[len] = data->envp[len];
-		len++;
+		if (tmp->export == SH_VAR)
+		{
+			if (tmp->value)
+				list[i] = ft_join_n_str(tmp->name,
+						"=", "\"", tmp->value, "\"", NULL);
+			else
+				list[i] = safe_strdup(data, tmp->name);
+			i++;
+		}
+		tmp = tmp->next;
 	}
 	sort_env(list);
-	len = 0;
-	while (list[len])
-		ft_dprintf(1, "declare -x %s\n", list[len++]);
-	free(list);
+	i = 0;
+	while (list[i])
+		ft_dprintf(1, "declare -x %s\n", list[i++]);
+	free_array(list);
 }
