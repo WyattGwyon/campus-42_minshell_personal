@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:15:45 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/16 07:22:33 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/17 04:02:24 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i)
 		if (WTERMSIG(fd_hd) == SIGINT)
 		{
 			data->last_exit_code = 130;
+			unlink(hd_path);
 			ft_printf("\n", data->last_exit_code);
 			ft_multifree(2, &hd_path, &cmd->infile);
 		}
@@ -115,7 +116,7 @@ static void	hd_write_expansions(t_mini_data *data, int fd, char	*line)
 		{
 			i++;
 			var = get_env_var(data->env, &line[i]);
-			if (var->value)
+			if (var && var->value)
 				ft_dprintf(fd, "%s", var->value);
 			while (ft_isalnum(line[i]) || line[i] == '_')
 				i++;

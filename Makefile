@@ -6,7 +6,7 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/10/17 01:57:46 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/10/17 03:59:17 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,6 +19,7 @@ SRCS = 	srcs/main.c \
 		srcs/builtins/builtin_env.c \
 		srcs/builtins/builtin_exit.c \
 		srcs/builtins/builtin_export.c \
+		srcs/builtins/builtin_export_utils.c \
 		srcs/builtins/builtin_pwd.c \
 		srcs/builtins/builtin_unset.c \
 		srcs/cleanup/cleanup_utils.c \
