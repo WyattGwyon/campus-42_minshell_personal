@@ -18,5 +18,9 @@
 		"titleBar.inactiveBackground": "#21573299",
 		"titleBar.inactiveForeground": "#e7e7e799"
 	},
-    "peacock.color": "#215732"
+	"peacock.color": "#215732",
+	"vscode-pets.petColor": "yellow",
+	"vscode-pets.petSize": "large",
+	"vscode-pets.petType": "cockatiel",
+	"vscode-pets.theme": "forest"
 }
