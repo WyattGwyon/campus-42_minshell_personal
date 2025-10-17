@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:40:12 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/16 04:17:17 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/17 03:55:31 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,10 @@ int	builtin_export(t_mini_data	*data, char	**args)
 	i = 1;
 	exit_code = 0;
 	if (!args[1])
-		return (0); //TODO: print exported vars sorted alphabetically
+	{
+		print_sorted_env(data);
+		return (0);
+	}
 	while (args[i])
 	{
 		if (is_valid_var_name(args[i]))

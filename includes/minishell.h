@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/17 01:48:30 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/17 03:42:22 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,6 +165,12 @@ typedef struct s_minishell_data
 
 extern volatile sig_atomic_t	g_last_signal;
 
+void	add_outfile_write_mode(t_mini_data	*data, int	**arr, int mode);
+int	new_is_operator_token(t_tkn_tp token);
+int	handle_output_redirection(t_mini_data	*data, t_cmd *cmd);
+int	handle_input_redirection(t_mini_data	*data, t_cmd *cmd);
+void		print_syntax_error(t_tkn *curr, t_tkn *next);
+void		print_sorted_env(t_mini_data	*data);
 int			is_input_redir(t_tkn_tp type);
 int			is_output_redir(t_tkn_tp type);
 int			is_any_redir(t_tkn_tp type);

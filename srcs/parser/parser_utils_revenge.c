@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 01:51:04 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/17 01:54:56 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/17 03:42:11 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	new_is_operator_token(t_tkn_tp token)
 	return (0);
 }
 
-static void	add_outfile_write_mode(t_mini_data	*data, int	**arr, int mode)
+void	add_outfile_write_mode(t_mini_data	*data, int	**arr, int mode)
 {
 	int	i;
 
@@ -45,7 +45,7 @@ static void	add_outfile_write_mode(t_mini_data	*data, int	**arr, int mode)
 	}
 }
 
-static int	handle_input_redirection(t_mini_data	*data, t_cmd *cmd)
+int	handle_input_redirection(t_mini_data	*data, t_cmd *cmd)
 {
 	t_tkn	*curr_token;
 	t_tkn	*next_token;
@@ -70,7 +70,7 @@ static int	handle_input_redirection(t_mini_data	*data, t_cmd *cmd)
 	return (1);
 }
 
-static int	handle_output_redirection(t_mini_data	*data, t_cmd *cmd)
+int	handle_output_redirection(t_mini_data	*data, t_cmd *cmd)
 {
 	t_tkn	*curr_token;
 	t_tkn	*next_token;
