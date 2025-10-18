@@ -6,7 +6,7 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/10/17 07:24:52 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/10/18 05:01:00 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,6 +32,7 @@ SRCS = 	srcs/main.c \
 		srcs/executor/pipe_utils.c \
 		srcs/executor/redirections.c \
 		srcs/executor/exec_utils.c \
+		srcs/executor/exec_utils_revenge.c \
 		srcs/init/init_cwd.c \
 		srcs/init/init_exec.c \
 		srcs/init/init_home.c \

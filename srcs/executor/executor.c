@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 19:02:25 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/29 01:48:42 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/18 05:00:14 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,19 @@ static void	child_process(t_mini_data	*data, t_cmd	*cmd, int i)
 		exit(data->last_exit_code);
 	}
 	handle_redirections(data, cmd, i);
-	execvp(cmd->args[0], cmd->args);
+	cmd->cmd_path = get_cmd_path(data, cmd->args[0]);
+	if (!cmd->cmd_path)
+	{
+		ft_dprintf(2, "minishell: command not found: %s\n", cmd->args[0]);
+		clean_all_data(data);
+		exit(127);
+	}
+	if (execve(cmd->cmd_path, cmd->args, data->envp) != 0)
+	{
+		ft_dprintf(2, "minishell: permission denied: %s\n", cmd->args[0]);
+		clean_all_data(data);
+		exit(127);
+	}
 	clean_all_data(data);
 	exit(data->last_exit_code);
 }
@@ -100,7 +112,9 @@ static void	get_last_exit_code(t_mini_data	*data)
 		}
 	}
 	else
+	{
 		data->last_exit_code = WEXITSTATUS(status);
+	}
 }
 
 static int	execute_builtin(t_mini_data	*data, t_cmd	*cmd, int i)
