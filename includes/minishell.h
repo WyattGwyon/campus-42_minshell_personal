@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/17 04:53:59 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/18 07:47:10 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,6 +165,7 @@ typedef struct s_minishell_data
 
 extern volatile sig_atomic_t	g_last_signal;
 
+char		*get_cmd_path(t_mini_data *data, char	*cmd_name);
 void		hd_write_expansions(t_mini_data *data, int fd, char	*line);
 void		hdoc_exp_dollar(t_mini_data	*data, int fd, char **line);
 void		add_outfile_write_mode(t_mini_data	*data, int	**arr, int mode);
