@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:51:12 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/17 02:03:41 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:51:58 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static void	remove_env_node(t_mini_data	*data, t_env	*current, t_env	*prev);
 
 int	set_env_var(t_mini_data	*data, char
-			*name, char	*value, int export)
+			*name, char	*value, int exp)
 {
 	t_env	*existing;
 	t_env	*new_var;
@@ -25,10 +25,10 @@ int	set_env_var(t_mini_data	*data, char
 	existing = get_env_var(data->env, name);
 	if (existing)
 	{
-		update_env_var_value(data, existing, value, export);
+		update_env_var_value(data, existing, value, exp);
 		return (1);
 	}
-	new_var = create_env_var(data, name, value, export);
+	new_var = create_env_var(data, name, value, exp);
 	append_to_list((void **)&data->env, new_var, offsetof(t_env, next));
 	return (1);
 }

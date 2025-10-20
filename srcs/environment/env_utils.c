@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:53:28 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/09 23:40:25 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:52:48 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,12 +34,12 @@ t_env	*get_env_var(t_env *env, char	*name)
 }
 
 t_env	*create_env_var(t_mini_data	*data,
-			const char *name, const char *value, int export)
+			const char *name, const char *value, int exp)
 {
 	t_env	*new_var;
 
 	new_var = safe_calloc(data, 1, sizeof(t_env));
-	new_var->export = export;
+	new_var->exp = exp;
 	new_var->name = safe_strdup(data, name);
 	if (value)
 		new_var->value = safe_strdup(data, value);
@@ -49,10 +49,10 @@ t_env	*create_env_var(t_mini_data	*data,
 }
 
 void	update_env_var_value(t_mini_data	*data,
-		t_env *env_var, const char *value, int export)
+		t_env *env_var, const char *value, int exp)
 {
-	if (env_var->export != SH_VAR)
-		env_var->export = export;
+	if (env_var->exp != SH_VAR)
+		env_var->exp = exp;
 	if (env_var->value)
 		free(env_var->value);
 	if (value)
@@ -76,7 +76,7 @@ int	env_list_len(t_env	*env)
 	len = 0;
 	while (list)
 	{
-		if (list->export == SH_VAR)
+		if (list->exp == SH_VAR)
 			len++;
 		list = list->next;
 	}

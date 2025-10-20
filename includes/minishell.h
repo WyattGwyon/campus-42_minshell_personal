@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 00:24:47 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:54:59 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@
 # include <readline/history.h>
 # include <libft.h>
 # include <builtins.h>
+# include <cleanup.h>
+# include <environment.h>
 
 # define MINI_PRFX "\033[1m\e[44m\033[38;5;208m-minishell-\e[40m\033[0m: "
 # define YELLOW "\e[0;93m"
@@ -44,9 +46,6 @@
 
 # define MAX_TOKEN_LEN 128
 # define BUILTIN_NBR 9
-
-# define SH_PARAM 0
-# define SH_VAR 1
 
 typedef enum e_token_type
 {
@@ -95,13 +94,7 @@ typedef enum e_builtin
 	NULCMD_BLTIN,
 }	t_builtin;
 
-typedef struct s_environment_var
-{
-	int							export;
-	char						*name;
-	char						*value;
-	struct s_environment_var	*next;
-}	t_env;
+
 
 typedef struct s_prompt_data
 {
@@ -214,30 +207,10 @@ void		tokenizer(t_mini_data	*data,	char	*input);
 int			is_metachar(unsigned char c);
 void		new_expand_tokens(t_mini_data	*data);
 
-// env_utils.c
-
-t_env		*create_env_var(t_mini_data *data,
-				const char *name, const char *value, int export);
-void		update_env_var_value(t_mini_data *data,
-				t_env *env_var, const char *value, int export);
-void		free_env_var(t_env *env_var);
-int			env_list_len(t_env *env);
-
-// env_ops.c
-
-int			set_env_var(t_mini_data *data, char *name, char *value, int export);
-int			unset_env_var(t_mini_data *data, const char *name);
-t_env		*get_env_var(t_env *env, char *name);
-int			is_valid_var_name(char	*name);
-
-// list_shift.c
 
 void		*shift_from_list(void **list_head, size_t next_offset);
 void		shift_token(t_tkn **tokens);
 void		shift_command(t_cmd **commands);
-
-// list_append.c
-
 void		append_to_list(void **list_head,
 				void *new_node, size_t next_offset);
 void		append_token(t_mini_data	*data, char	*token, t_tkn_tp tp);
@@ -263,22 +236,6 @@ void		execute_commands(t_mini_data *data);
 // heredoc.c
 
 void		process_heredocs(t_mini_data *data, t_exec *exec);
-
-// cleanup_utils.c
-
-void		free_array(char **arr);
-void		free_cwd(t_mini_data *data);
-void		free_prompt_data(t_prompt_d *prompt_d);
-void		free_cmd(t_cmd **cmd);
-void		free_exec(t_mini_data *data, t_exec *exec);
-
-// cleanup.c
-
-void		exit_with_error(t_mini_data *data, const char *msg);
-void		free_env_list(t_env **env);
-void		free_tokens_list(t_tkn **tokens);
-void		free_cmd_list(t_cmd **commands);
-void		clean_all_data(t_mini_data *data);
 
 // safe_alloc_str.c
 

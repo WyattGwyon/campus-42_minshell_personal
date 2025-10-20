@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 20:21:53 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/16 07:36:43 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:54:00 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ void	create_envp_array(t_mini_data	*data)
 	i = 0;
 	while (tmp && i < len)
 	{
-		if (tmp->export == SH_VAR)
+		if (tmp->exp == SH_VAR)
 		{
 			if (tmp->value)
 			{

@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 03:52:38 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/17 07:47:38 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:53:30 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	print_sorted_env(t_mini_data	*data)
 	tmp = data->env;
 	while (tmp)
 	{
-		if (tmp->export == SH_VAR)
+		if (tmp->exp == SH_VAR)
 		{
 			if (tmp->value)
 				list[i] = ft_join_n_str(tmp->name,

@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:45:41 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 00:07:30 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:53:24 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	builtin_env(t_mini_data	*data, char **args)
 	env = data->env;
 	while (env)
 	{
-		if (env->export == SH_VAR && env->value)
+		if (env->exp == SH_VAR && env->value)
 			ft_dprintf(1, "%s=%s\n", env->name, env->value);
 		env = env->next;
 	}
