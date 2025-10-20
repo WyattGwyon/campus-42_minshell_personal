@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:37:56 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/16 18:08:09 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:26:07 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 static int	calc_argc(char	**args);
 static int	cd_try_directory(char	*dir);
 static int	check_directory_perm_access(char	*dir);
+static void	refresh_pwd(t_mini_data	*data);
 
 int	builtin_cd(t_mini_data	*data, char	**args)
 {
@@ -23,13 +24,13 @@ int	builtin_cd(t_mini_data	*data, char	**args)
 
 	argc = calc_argc(args);
 	if (argc > 2)
-		return (ft_dprintf(2, "minishell: cd: too many arguments"), 1);
+		return (ft_dprintf(2, ERR_CD_ARGS_N), 1);
 	else if (argc == 1)
 	{
 		home = get_env_var(data->env, "HOME");
 		if (!home)
 		{
-			ft_dprintf(2, "minishell: cd: HOME not set\n");
+			ft_dprintf(2, ERR_CD_NO_HOME);
 			return (1);
 		}
 		if (cd_try_directory(home->value) != 0)
@@ -45,7 +46,7 @@ int	builtin_cd(t_mini_data	*data, char	**args)
 	return (0);
 }
 
-void	refresh_pwd(t_mini_data	*data)
+static void	refresh_pwd(t_mini_data	*data)
 {
 	set_env_var(data, "OLDPWD", data->cwd, SH_VAR);
 	free(data->cwd);
@@ -53,8 +54,7 @@ void	refresh_pwd(t_mini_data	*data)
 	if (!data->cwd)
 	{
 		data->cwd = safe_strdup(data, "/");
-		ft_dprintf(2, "minishell: warning: getcwd fail, "
-			"using root as cwd\n");
+		ft_dprintf(2, ERR_CD_GETCWD_FAIL);
 	}
 	set_env_var(data, "PWD", data->cwd, SH_VAR);
 }
@@ -75,8 +75,7 @@ static	int	cd_try_directory(char	*dir)
 	{
 		if (chdir(dir) == -1)
 		{
-			ft_dprintf(2, "minishell: cd: %s: "
-				"chdir failed\n", dir);
+			ft_dprintf(2, ERR_CD_CHDIR_FAIL, dir);
 			return (1);
 		}
 	}
@@ -92,17 +91,13 @@ static int	check_directory_perm_access(char	*dir)
 	if (stat(dir, &path_stat) == -1)
 	{
 		if (errno == ENOENT)
-			return (ft_dprintf(2, "minishell: cd: %s: "
-				"No such file or directory\n", dir), 1);
+			return (ft_dprintf(2, ERR_CD_NOT_EXIST, dir), 1);
 		else
-			return (ft_dprintf(2, "minishell: cd: %s: "
-				"Permission denied\n", dir), 1);
+			return (ft_dprintf(2, ERR_CD_NO_PERM, dir), 1);
 	}
 	if (!S_ISDIR(path_stat.st_mode))
-		return (ft_dprintf(2, "minishell: cd: %s: "
-				"Not a directory\n", dir), 1);
+		return (ft_dprintf(2, ERR_CD_NOT_A_DIR, dir), 1);
 	if ((path_stat.st_mode & (S_IRUSR | S_IXUSR)) != (S_IRUSR | S_IXUSR))
-		return (ft_dprintf(2, "minishell: cd: %s: "
-				"Permission denied\n", dir), 1);
+		return (ft_dprintf(2, ERR_CD_NO_PERM, dir), 1);
 	return (0);
 }

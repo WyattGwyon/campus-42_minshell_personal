@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/18 10:12:11 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:24:47 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <libft.h>
+# include <builtins.h>
 
 # define MINI_PRFX "\033[1m\e[44m\033[38;5;208m-minishell-\e[40m\033[0m: "
 # define YELLOW "\e[0;93m"
@@ -72,14 +73,14 @@ typedef enum e_expander_states
 {
 	EXP_ON,
 	EXP_OFF
-} t_exp_st;
+}	t_exp_st;
 
 typedef enum e_heredoc_type
 {
 	NO_HDOC,
 	EXP_HDOC,
 	LIT_HDOC
-} t_hdoc_tp;
+}	t_hdoc_tp;
 
 typedef enum e_builtin
 {
@@ -171,8 +172,8 @@ int			is_any_redir(t_tkn_tp type);
 int			should_show_newline(t_tkn *curr, t_tkn *next);
 void		report_parser_syntax_error(t_mini_data *data);
 void		check_if_sigint(t_mini_data *data);
-void        print_commands(t_cmd *cmd);
-void 		print_tokens(t_mini_data *data);
+void		print_commands(t_cmd *cmd);
+void		print_tokens(t_mini_data *data);
 void		refresh_prompt(t_mini_data	*data);
 void		find_shell_params_declarations(t_mini_data	*data);
 void		copy_var_to_token(t_mini_data	*data,
@@ -228,38 +229,6 @@ int			set_env_var(t_mini_data *data, char *name, char *value, int export);
 int			unset_env_var(t_mini_data *data, const char *name);
 t_env		*get_env_var(t_env *env, char *name);
 int			is_valid_var_name(char	*name);
-
-// builtin_exit.c
-
-int			builtin_exit(t_mini_data *data, char **args);
-
-// builtin_cd.c
-
-int			builtin_cd(t_mini_data *data, char **args);
-void		refresh_pwd(t_mini_data *data);
-
-// builtin_env.c
-
-int			builtin_env(t_mini_data *data, char **args);
-
-// builtin_pwd.c
-
-int			builtin_pwd(t_mini_data *data, char **args);
-
-// builtin_unset.c
-
-int			builtin_unset(t_mini_data *data, char **args);
-
-// builtin_echo.c
-
-int			builtin_echo(t_mini_data *data, char **args);
-
-// builtin_export.c
-
-int			builtin_export(t_mini_data *data, char **args);
-int			check_export_syntax(const char	*str);
-char		*parse_env_var_name(t_mini_data	*data, const char	*str);
-char		*parse_env_var_value(t_mini_data	*data, const char	*str);
 
 // list_shift.c
 

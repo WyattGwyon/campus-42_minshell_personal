@@ -6,13 +6,11 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:40:12 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/17 03:55:31 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:06:16 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
-
-#define ERROR_EXPORT "minishell: export: `%s': not a valid identifier\n"
 
 static void	handle_export_var(t_mini_data *data, char *arg);
 
@@ -34,7 +32,7 @@ int	builtin_export(t_mini_data	*data, char	**args)
 			handle_export_var(data, args[i]);
 		else
 		{
-			ft_dprintf(2, ERROR_EXPORT, args[i]);
+			ft_dprintf(2, ERR_EXPORT_SYNTAX, args[i]);
 			exit_code = 1;
 		}
 		i++;

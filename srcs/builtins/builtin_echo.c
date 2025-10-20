@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:37:22 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/16 05:49:23 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:23:25 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ static int	check_flag(char	*arg)
 	int	i;
 
 	i = 0;
-
 	if (!arg || (arg[i] && arg[i] != '-'))
 		return (0);
 	if (arg[i])

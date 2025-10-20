@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:45:41 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/18 05:01:54 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:07:30 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	builtin_env(t_mini_data	*data, char **args)
 
 	if (args[1] != NULL && ft_strcmp(args[1], "env") != 0)
 	{
-		ft_dprintf(2, "env: too many arguments\n");
+		ft_dprintf(2, ERR_ENV_ARGS_N);
 		return (1);
 	}
 	env = data->env;

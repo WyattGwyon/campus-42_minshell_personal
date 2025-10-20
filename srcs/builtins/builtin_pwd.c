@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:37:49 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 19:37:31 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 00:11:26 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	builtin_pwd(t_mini_data	*data, char	**args)
 	}
 	else
 	{
-		ft_dprintf(2, "minishell: pwd: something broke... cwd is gone.\n");
+		ft_dprintf(2, ERR_PWD_MISSING);
 		return (1);
 	}
 }
