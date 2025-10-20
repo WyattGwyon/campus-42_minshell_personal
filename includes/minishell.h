@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/18 07:47:10 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/18 10:12:11 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,24 +18,15 @@
 # include <errno.h>
 # include <stdlib.h>
 # include <stdbool.h>
-# include <stdint.h>
 # include <stddef.h>
-# include <stdio.h>
 # include <signal.h>
-# include <unistd.h>
-# include <limits.h>
-# include <string.h>
-# include <fcntl.h>
-# include <termios.h>
-# include <sys/time.h>
 # include <sys/stat.h>
-# include <sys/ioctl.h>
 # include <sys/wait.h>
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <libft.h>
 
-# define MINI_PRFX "\e[44m-minishell-\e[40m\033[0m: "
+# define MINI_PRFX "\033[1m\e[44m\033[38;5;208m-minishell-\e[40m\033[0m: "
 # define YELLOW "\e[0;93m"
 # define DEFAULT "\033[0m"
 # define BLUE "\e[0;94m"
