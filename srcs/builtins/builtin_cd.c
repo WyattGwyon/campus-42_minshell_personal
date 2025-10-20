@@ -89,16 +89,19 @@ static int	check_directory_perm_access(char	*dir)
 {
 	struct stat	path_stat;
 
-	if (access(dir, F_OK) == -1)
-		return (ft_dprintf(2, "minishell: cd: %s: "
-				"No such file or directory\n", dir), 1);
 	if (stat(dir, &path_stat) == -1)
-		return (ft_dprintf(2, "minishell: cd: %s: "
+	{
+		if (errno == ENOENT)
+			return (ft_dprintf(2, "minishell: cd: %s: "
+				"No such file or directory\n", dir), 1);
+		else
+			return (ft_dprintf(2, "minishell: cd: %s: "
 				"Permission denied\n", dir), 1);
+	}
 	if (!S_ISDIR(path_stat.st_mode))
 		return (ft_dprintf(2, "minishell: cd: %s: "
 				"Not a directory\n", dir), 1);
-	if (access(dir, R_OK | X_OK) == -1)
+	if ((path_stat.st_mode & (S_IRUSR | S_IXUSR)) != (S_IRUSR | S_IXUSR))
 		return (ft_dprintf(2, "minishell: cd: %s: "
 				"Permission denied\n", dir), 1);
 	return (0);

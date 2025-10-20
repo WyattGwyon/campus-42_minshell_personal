@@ -17,9 +17,8 @@ static int	check_flag(char	*arg)
 	int	i;
 
 	i = 0;
-	if (!arg)
-		return (0);
-	if (arg[i] && arg[i] != '-')
+
+	if (!arg || (arg[i] && arg[i] != '-'))
 		return (0);
 	if (arg[i])
 		i++;
