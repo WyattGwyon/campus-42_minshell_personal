@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:26:05 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/23 03:12:29 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 04:46:45 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,25 +15,27 @@
 static int	redirect_file_stdin(t_mini_data	*data, t_cmd	*cmd, int i);
 static int	redirect_file_stdout(t_mini_data	*data, t_cmd	*cmd, int i);
 static int	redirect_single_cmd_error_infile(t_mini_data *data,
-				t_cmd *cmd, int i);
+				t_cmd *cmd);
 static int	redirect_single_cmd_error_outfile(t_mini_data *data,
 				t_cmd *cmd, int i);
 
 int	handle_redirections(t_mini_data	*data, t_cmd	*cmd, int i)
 {
+	int exit_code;
+
+	exit_code = 1;
 	if (cmd->infile)
 		if (!redirect_file_stdin(data, cmd, i))
-			return (0);
+			exit_code = 0;
 	if (cmd->outfile)
 		if (!redirect_file_stdout(data, cmd, i))
-			return (0);
-	return (1);
+			exit_code = 0;
+	return (exit_code);
 }
 
 static int	redirect_single_cmd_error_infile(t_mini_data *data,
-		t_cmd *cmd, int i)
+		t_cmd *cmd)
 {
-	(void)i;
 	if (data->exec.cmd_num > 1 || cmd->builtin == NO_BLTIN)
 		exit_with_error(data, cmd->infile);
 	else
@@ -44,7 +46,7 @@ static int	redirect_single_cmd_error_infile(t_mini_data *data,
 static int	redirect_single_cmd_error_outfile(t_mini_data *data,
 		t_cmd *cmd, int i)
 {
-	if (data->exec.cmd_num > 1)
+	if (data->exec.cmd_num > 1 || cmd->builtin == NO_BLTIN)
 		exit_with_error(data, cmd->outfile[i]);
 	else
 		ft_dprintf(2, "minishell: %s: %s\n", cmd->outfile[i], strerror(errno));
@@ -56,7 +58,7 @@ static int	redirect_file_stdin(t_mini_data	*data, t_cmd	*cmd, int i)
 	data->exec.in_fd[i] = open(cmd->infile, O_RDONLY);
 	if (data->exec.in_fd[i] == -1)
 	{
-		redirect_single_cmd_error_infile(data, cmd, i);
+		redirect_single_cmd_error_infile(data, cmd);
 		return (0);
 	}
 	if (cmd->builtin != NULCMD_BLTIN)

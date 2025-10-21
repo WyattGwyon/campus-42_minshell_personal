@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   new_parser.c                                       :+:      :+:    :+:   */
+/*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 22:08:52 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 01:42:18 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 03:48:20 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	new_fill_single_command(t_mini_data	*data, t_cmd *cmd)
 	return (1);
 }
 
-void	new_parse_tokens(t_mini_data	*data)
+void	parse_tokens(t_mini_data	*data)
 {
 	t_cmd	*new;
 

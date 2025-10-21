@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:53:28 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 00:52:48 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 03:19:50 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ t_env	*get_env_var(t_env *env, char	*name)
 }
 
 t_env	*create_env_var(t_mini_data	*data,
-			const char *name, const char *value, int exp)
+			const char *name, const char *value, bool exp)
 {
 	t_env	*new_var;
 
@@ -49,7 +49,7 @@ t_env	*create_env_var(t_mini_data	*data,
 }
 
 void	update_env_var_value(t_mini_data	*data,
-		t_env *env_var, const char *value, int exp)
+		t_env *env_var, const char *value, bool exp)
 {
 	if (env_var->exp != SH_VAR)
 		env_var->exp = exp;

@@ -6,14 +6,12 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 01:57:59 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 03:37:34 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
-
-# define _GNU_SOURCE
 
 # include <errno.h>
 # include <stdlib.h>
@@ -26,6 +24,7 @@
 # include <readline/history.h>
 
 # include <libft.h>
+# include <text_color.h>
 # include <builtins.h>
 # include <cleanup.h>
 # include <environment.h>
@@ -36,20 +35,6 @@
 # include <safe_allocs.h>
 # include <signal_handler.h>
 # include <tokenizer.h>
-
-# define YELLOW "\e[0;93m"
-# define DEFAULT "\033[0m"
-# define BLUE "\e[0;94m"
-
-# define BOLD        "\033[1m"
-# define DIM         "\033[2m"
-
-# define CYAN        "\033[36m"   
-# define PURPLE      "\033[35m"     
-# define GREEN       "\033[32m" 
-# define RED         "\033[31m"   
-# define MAGENTA     "\033[95m"   
-# define ORANGE      "\033[38;5;208m"
 
 typedef struct s_minishell_data
 {

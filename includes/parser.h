@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:34:05 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 01:59:03 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 03:48:38 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ typedef struct s_token_list			t_tkn;
 typedef enum e_token_type			t_tkn_tp;
 typedef enum e_builtin				t_builtin;
 
-void		new_parse_tokens(t_mini_data	*data);
+void		parse_tokens(t_mini_data	*data);
 int			process_single_token(t_mini_data *data, t_cmd *cmd);
 void		report_parser_syntax_error(t_mini_data *data);
 void		add_curr_token_to_array(t_mini_data *data, char ***arr);

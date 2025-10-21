@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:51:12 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 00:51:58 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 03:19:25 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static void	remove_env_node(t_mini_data	*data, t_env	*current, t_env	*prev);
 
 int	set_env_var(t_mini_data	*data, char
-			*name, char	*value, int exp)
+			*name, char	*value, bool exp)
 {
 	t_env	*existing;
 	t_env	*new_var;
