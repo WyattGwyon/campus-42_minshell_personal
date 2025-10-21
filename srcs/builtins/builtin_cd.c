@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:37:56 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 00:26:07 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 21:55:34 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ static void	refresh_pwd(t_mini_data	*data)
 	data->cwd = getcwd(NULL, 0);
 	if (!data->cwd)
 	{
-		data->cwd = safe_strdup(data, "/");
+		data->cwd = safe_strdup(data, "/tmp");
 		ft_dprintf(2, ERR_CD_GETCWD_FAIL);
 	}
 	set_env_var(data, "PWD", data->cwd, SH_VAR);
