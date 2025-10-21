@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:26:05 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 04:46:45 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 20:13:17 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static int	redirect_file_stdin(t_mini_data	*data, t_cmd	*cmd, int i)
 		redirect_single_cmd_error_infile(data, cmd);
 		return (0);
 	}
-	if (cmd->builtin != NULCMD_BLTIN)
+	if (cmd->builtin == NO_BLTIN)
 		safe_dup2(data, data->exec.in_fd[i], STDIN_FILENO);
 	if (data->exec.in_fd[i] != -1)
 		close(data->exec.in_fd[i]);
@@ -93,7 +93,5 @@ static int	redirect_file_stdout(t_mini_data	*data, t_cmd	*cmd, int i)
 		return (0);
 	}
 	safe_dup2(data, data->exec.out_fd[i], STDOUT_FILENO);
-	if (data->exec.in_fd[i] != -1)
-		close(data->exec.out_fd[i]);
 	return (1);
 }

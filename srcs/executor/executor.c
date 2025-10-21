@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 19:02:25 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 04:12:29 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 20:27:55 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,10 @@ void	execute_commands(t_mini_data	*data)
 		}
 		cmd = data->commands;
 		if (cmd && cmd->builtin && !cmd->next)
+		{
 			data->last_exit_code = execute_builtin(data, cmd, 0);
+			restore_std_fds(data);
+		}
 		else
 		{
 			signal(SIGINT, SIG_IGN);
@@ -139,6 +142,5 @@ static int	execute_builtin(t_mini_data	*data, t_cmd	*cmd, int i)
 		exit_code = builtin_pwd(data, cmd->args);
 	if (cmd->builtin == UNSET_BLTIN)
 		exit_code = builtin_unset(data, cmd->args);
-	restore_std_fds(data);
 	return (exit_code);
 }

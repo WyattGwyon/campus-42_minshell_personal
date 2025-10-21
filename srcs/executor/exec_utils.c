@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:31:50 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/09/24 04:49:22 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 20:27:40 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void	restore_std_fds(t_mini_data	*data)
 {
 	safe_dup2(data, data->exec.orig_stdin, STDIN_FILENO);
 	close(data->exec.orig_stdin);
-	safe_dup2(data, data->exec.orig_stdout, STDIN_FILENO);
+	safe_dup2(data, data->exec.orig_stdout, STDOUT_FILENO);
 	close(data->exec.orig_stdout);
 }
 

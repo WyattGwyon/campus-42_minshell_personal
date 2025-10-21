@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 03:52:38 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 00:53:30 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 20:33:43 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,8 @@ void	print_sorted_env(t_mini_data	*data)
 		tmp = tmp->next;
 	}
 	sort_env(list);
-	i = 0;
-	while (list[i])
-		ft_dprintf(1, "declare -x %s\n", list[i++]);
+	i = -1;
+	while (list[++i])
+		ft_dprintf(1, "declare -x %s\n", list[i]);
 	free_array(list);
 }
