@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 19:02:25 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/18 05:00:14 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 01:24:16 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	execute_commands(t_mini_data	*data)
 
 	if (data->commands)
 	{
-		init_exec(data, &data->exec);
+		init_exec(data);
 		if (!data->commands)
 		{
 			free_exec(data, &data->exec);

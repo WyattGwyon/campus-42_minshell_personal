@@ -6,13 +6,13 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 03:00:21 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/18 20:23:51 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 01:57:51 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
 
-int	event(void)
+static int	event(void)
 {
 	return (0);
 }

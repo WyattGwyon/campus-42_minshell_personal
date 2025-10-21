@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 05:01:03 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/16 08:24:22 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 01:53:56 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,9 @@
 static void	handle_quote_transitions(char **str, t_tknz_st *state);
 static void	new_token_metachar(t_mini_data	*data, char	**str);
 static int	find_unclosed_quotes(char	*input);
+static void	new_token_normal(t_mini_data *data, char **str, t_tknz_st state);
 
-void	new_token_normal(t_mini_data *data, char **str, t_tknz_st state)
+static void	new_token_normal(t_mini_data *data, char **str, t_tknz_st state)
 {
 	char	*tmp;
 	size_t	len;

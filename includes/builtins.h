@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 23:35:01 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 00:26:16 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 01:55:41 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ int			builtin_pwd(t_mini_data *data, char **args);
 int			builtin_unset(t_mini_data *data, char **args);
 int			builtin_echo(t_mini_data *data, char **args);
 int			builtin_export(t_mini_data *data, char **args);
+void		print_sorted_env(t_mini_data	*data);
 int			check_export_syntax(const char	*str);
 char		*parse_env_var_name(t_mini_data	*data, const char	*str);
 char		*parse_env_var_value(t_mini_data	*data, const char	*str);

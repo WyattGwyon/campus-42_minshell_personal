@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:37:12 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/16 07:30:46 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/21 01:58:15 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,12 @@
 static char	**get_all_paths(t_mini_data	*data);
 static int	count_commands(t_cmd	*cmd);
 
-void	init_exec(t_mini_data	*data, t_exec	*exec)
+void	init_exec(t_mini_data	*data)
 {
-	int	i;
+	int		i;
+	t_exec	*exec;
 
+	exec = &data->exec;
 	ft_bzero(exec, sizeof(t_exec));
 	exec->cmd_num = count_commands(data->commands);
 	exec->orig_stdin = safe_dup(data, STDIN_FILENO);

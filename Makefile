@@ -6,7 +6,7 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/10/18 10:21:43 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/10/21 01:54:49 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -43,11 +43,11 @@ SRCS = 	srcs/main.c \
 		srcs/safe_allocs/safe_alloc_str.c \
 		srcs/safe_allocs/safe_alloc.c \
 		srcs/safe_allocs/safe_pipops.c \
-		srcs/signals/signals.c \
+		srcs/signal_handler/signal_handler.c \
 		srcs/tokenizer/tokenizer.c \
 		srcs/tokenizer/tokenizer_utils.c \
 		srcs/tokenizer/expansion.c \
-		srcs/tokenizer/params.c \
+		srcs/parser/params.c \
 		srcs/parser/new_parser.c \
 		srcs/parser/parser_utils.c \
 		srcs/parser/parser_utils_revenge.c \
