@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:15:45 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 02:55:03 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 03:53:36 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,8 @@
 #define EOF_WARN_2 " delimited by end-of-file (wanted `%s')\n"
 
 static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i, int j);
-static void	heredoc_fork(t_mini_data *data, char	*hd_path, t_cmd	*cmd, int j);
+static void	heredoc_fork(t_mini_data *data,
+				char	*hd_path, t_cmd	*cmd, int j);
 static char	*join_heredoc_path(t_mini_data	*data, int i);
 static void	write_until_lim(t_mini_data *data, int fd, char	*lim, int exp);
 

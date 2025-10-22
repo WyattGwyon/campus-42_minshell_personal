@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 14:47:49 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 01:14:03 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 04:19:35 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,5 +76,5 @@ static void	set_shell_params(t_mini_data	*data, t_cmd	*cmd)
 		ft_multifree(2, &var.name, &var.value);
 		i++;
 	}
-	cmd->builtin = is_cmd_builtin(cmd);
+	cmd->builtin = NULCMD_BLTIN;
 }

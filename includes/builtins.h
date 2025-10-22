@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 23:35:01 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 21:56:03 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 04:02:54 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 # define ERR_CD_ARGS_N "minishell: cd: too many arguments\n"
 # define ERR_CD_NO_HOME "minishell: cd: HOME not set\n"
-# define ERR_CD_GETCWD_FAIL "minishell: cd: error changing directory, falling back to /tmp\n"
+# define ERR_CD_GETCWD_FAIL "minishell: cd: chdir error! falling back to /tmp\n"
 # define ERR_CD_CHDIR_FAIL "minishell: cd: %s: chdir failed\n"
 # define ERR_CD_NOT_EXIST "minishell: cd: %s: No such file or directory\n"
 # define ERR_CD_NO_PERM "minishell: cd: %s: Permission denied\n"

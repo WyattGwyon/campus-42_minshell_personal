@@ -1,14 +1,16 @@
-#include <minishell.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   automata.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/22 03:44:51 by lde-medi          #+#    #+#             */
+/*   Updated: 2025/10/22 04:07:10 by lde-medi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-typedef enum	e_parser_states
-{
-	START,
-	ARG,
-	F_NAME,
-	REDIR,
-	ERROR,
-	EXIT,
-}	t_prs_st;
+#include <minishell.h>
 
 /* ST\TOK	WORD	REDIR	PIPE 
 
@@ -24,36 +26,9 @@ ERROR		4		4		4
 
 EXIT		5		5		5*/
 
-int	automa_add_arg(t_mini_data	*data, t_cmd	*cmd)
+static void	automa_add_filename(t_mini_data	*data, t_cmd	*cmd)
 {
-	add_curr_token_to_array(data, &cmd->args);
-	return 0;
-}
-
-void	add_heredoc_type(t_mini_data *data, t_hdoc_tp	**heredocs, t_hdoc_tp type)
-{
-	int	i;
-
-	if (!*heredocs)
-	{
-		*heredocs = safe_calloc(data, 2, sizeof(t_hdoc_tp));
-		(*heredocs)[0] = type;
-		(*heredocs)[1] = -1;
-	}
-	else
-	{
-		i = 0;
-		while ((int)(*heredocs)[i] != -1)
-			i++;
-		*heredocs = safe_realloc(data, *heredocs, (i + 1) * sizeof(t_hdoc_tp), (i + 2) * sizeof(t_hdoc_tp));
-		(*heredocs)[i] = type;
-		(*heredocs)[i + 1] = -1;
-	}
-}
-
-int	automa_add_filename(t_mini_data	*data, t_cmd	*cmd)
-{
-	t_tkn_tp type;
+	t_tkn_tp	type;
 
 	type = data->tokens->type;
 	if (type == INFILE_NM || type == HD_LIM || type == HD_LIM_EXP)
@@ -76,19 +51,16 @@ int	automa_add_filename(t_mini_data	*data, t_cmd	*cmd)
 			add_outfile_write_mode(data, &cmd->write_mode,
 				O_WRONLY | O_CREAT | O_TRUNC);
 	}
-	return 0;
 }
 
-
-int	automa_syntax_error(t_mini_data	*data,	t_cmd	*cmd)
+static void	automa_syntax_error(t_mini_data	*data,	t_cmd	*cmd)
 {
 	(void)cmd;
 	report_parser_syntax_error(data);
-	data->last_exit_code = 2;
-	return 0;
 }
 
-void	load_state_functions(int (*state_functions[])(t_mini_data	*data, t_cmd	*cmd))
+static void	load_state_functions(
+	void (*state_functions[])(t_mini_data	*data, t_cmd	*cmd))
 {
 	state_functions[START] = NULL;
 	state_functions[ARG] = automa_add_arg;
@@ -98,42 +70,41 @@ void	load_state_functions(int (*state_functions[])(t_mini_data	*data, t_cmd	*cmd
 	state_functions[EXIT] = NULL;
 }
 
-void    move_to_next_state(t_mini_data  *data, int  *state)
+static void	move_to_next_state(t_mini_data	*data, int	*state)
 {
-	int         token;
-	int         new_state;
-	t_tkn     	*next_token;
-	const int   map[6][3] = {
-		{1, 3, 4},
-		{1, 3, 5},
-		{1, 3, 5},
-		{2, 4, 4},
-		{4, 4, 4},
-		{5, 5, 5}
+	int			token;
+	int			new_state;
+	const int	map[6][3] = {
+	{1, 3, 4},
+	{1, 3, 5},
+	{1, 3, 5},
+	{2, 4, 4},
+	{4, 4, 4},
+	{5, 5, 5}
 	};
 
 	if (data->tokens->type == PIPE)
 		token = 2;
-	else if (data->tokens->type >= REDIR_HD && data->tokens->type <= REDIR_OUT_A)
+	else if (data->tokens->type >= REDIR_HD
+		&& data->tokens->type <= REDIR_OUT_A)
 		token = 1;
 	else
 		token = 0;
 	new_state = map[*state][token];
-	next_token = data->tokens->next;
-	if (new_state == EXIT && next_token == NULL)
+	if (new_state == EXIT && !data->tokens->next)
 		new_state = ERROR;
-	if (new_state == REDIR && next_token == NULL)
+	if (new_state == REDIR && !data->tokens->next)
 		new_state = ERROR;
 	*state = new_state;
 }
 
-void parse_automata(t_mini_data *data)
+void	parse_automata(t_mini_data *data)
 {
-	t_cmd   *cmd;
-	int     (*state_funcs[6])(t_mini_data *data, t_cmd *cmd);
-	int     curr_state;
+	t_cmd	*cmd;
+	void	(*state_funcs[6])(t_mini_data *data, t_cmd *cmd);
+	int		curr_state;
 
-	load_state_functions(state_funcs); 
+	load_state_functions(state_funcs);
 	while (data->tokens)
 	{
 		cmd = safe_calloc(data, 1, sizeof(t_cmd));
@@ -142,14 +113,11 @@ void parse_automata(t_mini_data *data)
 		{
 			move_to_next_state(data, &curr_state);
 			if (curr_state == EXIT)
-				break;
+				break ;
 			if (state_funcs[curr_state] != NULL)
 				state_funcs[curr_state](data, cmd);
 			if (curr_state == ERROR)
-			{
-				free_cmd(&cmd);
-				return (free_cmd_list(&data->commands));
-			}
+				return (free_cmd(&cmd), free_cmd_list(&data->commands));
 			shift_token(&data->tokens);
 		}
 		cmd->builtin = is_cmd_builtin(cmd);
