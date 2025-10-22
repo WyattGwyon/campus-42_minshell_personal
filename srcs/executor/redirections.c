@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:26:05 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 01:08:37 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 03:09:25 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ static int	redirect_file_stdin(t_mini_data	*data, t_cmd	*cmd, int i)
 		safe_dup2(data, data->exec.in_fd[i], STDIN_FILENO);
 	if (data->exec.in_fd[i] != -1)
 		close(data->exec.in_fd[i]);
-	if (cmd->is_heredoc)
+	if (cmd->is_heredoc[j])
 		unlink(cmd->infile[j]);
 	return (1);
 }
