@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 14:47:49 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 04:19:35 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 05:12:09 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,11 @@ void	find_shell_params_declarations(t_mini_data	*data)
 	while (cmd)
 	{
 		i = 0;
+		if (!cmd->args)
+		{
+			cmd = cmd->next;
+			continue ;
+		}
 		while (check_export_syntax(cmd->args[i]))
 			i++;
 		if (cmd->args[i])

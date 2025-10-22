@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:13:46 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 01:13:49 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 05:14:39 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,8 @@ typedef struct s_executor_data
 	int		orig_stdout;
 	int		*in_fd;
 	int		*out_fd;
-	int		**pipe;
+	int		p[2];
+	int		prev_fd;
 	int		*pid;
 	char	**all_paths;
 }	t_exec;
@@ -43,8 +44,6 @@ void		process_heredocs(t_mini_data *data, t_exec *exec);
 int			handle_redirections(t_mini_data *data, t_cmd *cmd, int i);
 void		handle_pipes(t_mini_data *data, int i);
 t_builtin	is_cmd_builtin(t_cmd *cmd);
-void		close_all_pipes(t_mini_data *data);
-void		free_all_pipes(t_mini_data *data);
 void		restore_std_fds(t_mini_data *data);
 void		close_fd_array(int *fd, int cmd_num);
 char		*get_cmd_path(t_mini_data *data, char	*cmd_name);

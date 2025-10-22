@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 00:35:05 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 00:43:41 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 05:03:58 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void		free_array(char **arr);
 void		free_cwd(t_mini_data *data);
 void		free_prompt_data(t_prompt_d *prompt_d);
 void		free_cmd(t_cmd **cmd);
-void		free_exec(t_mini_data *data, t_exec *exec);
+void		free_exec(t_exec *exec);
 void		exit_with_error(t_mini_data *data, const char *msg);
 void		free_env_list(t_env **env);
 void		free_tokens_list(t_tkn **tokens);

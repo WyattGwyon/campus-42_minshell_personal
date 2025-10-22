@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 19:02:25 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 03:55:45 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 05:17:08 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	execute_commands(t_mini_data	*data)
 	{
 		init_exec(data);
 		if (!data->commands)
-			return (free_exec(data, &data->exec));
+			return (free_exec(&data->exec));
 		cmd = data->commands;
 		if (cmd && cmd->builtin && !cmd->next)
 		{
@@ -36,12 +36,11 @@ void	execute_commands(t_mini_data	*data)
 		{
 			signal(SIGINT, SIG_IGN);
 			fork_all_commands(data, cmd);
-			close_all_pipes(data);
 			get_last_exit_code(data);
 			signal(SIGINT, handle_sigint);
 			restore_std_fds(data);
 		}
-		free_exec(data, &data->exec);
+		free_exec(&data->exec);
 	}
 }
 
@@ -52,12 +51,23 @@ static void	fork_all_commands(t_mini_data	*data, t_cmd	*cmd)
 	i = 0;
 	while (i < data->exec.cmd_num && cmd)
 	{
+		if (i < data->exec.cmd_num - 1)
+			safe_pipe(data, data->exec.p);
 		data->exec.pid[i] = safe_fork(data);
 		if (data->exec.pid[i] == 0)
 			child_process(data, cmd, i);
+		if (data->exec.prev_fd != -1)
+			close(data->exec.prev_fd);
+		if (i < data->exec.cmd_num - 1)
+		{
+			close(data->exec.p[1]);
+			data->exec.prev_fd = data->exec.p[0];
+		}
 		i++;
 		cmd = cmd->next;
 	}
+	if (data->exec.prev_fd != -1)
+		close(data->exec.prev_fd);
 }
 
 static void	child_process(t_mini_data	*data, t_cmd	*cmd, int i)

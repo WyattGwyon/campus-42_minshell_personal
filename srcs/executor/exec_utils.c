@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:31:50 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 01:31:20 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 05:20:27 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,31 +33,19 @@ t_builtin	is_cmd_builtin(t_cmd *cmd)
 	return (NO_BLTIN);
 }
 
-void	close_all_pipes(t_mini_data	*data)
+void	handle_pipes(t_mini_data *data, int i)
 {
-	int	i;
-
-	if (!data->exec.pipe)
-		return ;
-	i = 0;
-	while (i < data->exec.cmd_num - 1)
+	if (data->exec.prev_fd != -1)
 	{
-		if (data->exec.pipe[i][0] != -1)
-			close(data->exec.pipe[i][0]);
-		if (data->exec.pipe[i][1] != -1)
-			close(data->exec.pipe[i][1]);
-		i++;
+		safe_dup2(data, data->exec.prev_fd, STDIN_FILENO);
+		close(data->exec.prev_fd);
 	}
-}
-
-void	free_all_pipes(t_mini_data	*data)
-{
-	int	i;
-
-	i = 0;
-	while (i < data->exec.cmd_num - 1)
-		if (data->exec.pipe[i])
-			free(data->exec.pipe[i++]);
+	if (i < data->exec.cmd_num - 1)
+	{
+		safe_dup2(data, data->exec.p[1], STDOUT_FILENO);
+		close(data->exec.p[0]);
+		close(data->exec.p[1]);
+	}
 }
 
 void	restore_std_fds(t_mini_data	*data)
@@ -79,4 +67,29 @@ void	close_fd_array(int	*fd, int cmd_num)
 			close(fd[i]);
 		i++;
 	}
+}
+
+char	*get_cmd_path(t_mini_data *data, char	*cmd_name)
+{
+	int		i;
+	char	*path;
+
+	if (!cmd_name)
+		return (ft_strdup(""));
+	if (access(cmd_name, X_OK) == 0 || ft_strchr(cmd_name, '/') != NULL)
+		return (ft_strdup(cmd_name));
+	i = 0;
+	path = NULL;
+	if (!data->exec.all_paths)
+		return (ft_strdup(cmd_name));
+	while (data->exec.all_paths[i])
+	{
+		path = ft_join_n_str(data->exec.all_paths[i++], "/", cmd_name, NULL);
+		if (!path)
+			exit_with_error(data, "ft_join_n_str");
+		if (access(path, X_OK) == 0)
+			return (path);
+		free(path);
+	}
+	return (NULL);
 }

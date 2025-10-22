@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 23:52:50 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 02:20:00 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 05:03:42 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	free_cmd(t_cmd	**cmd)
 		&(*cmd)->cmd_path, cmd);
 }
 
-void	free_exec(t_mini_data	*data, t_exec	*exec)
+void	free_exec(t_exec	*exec)
 {
 	if (exec->orig_stdin > 2)
 		close(exec->orig_stdin);
@@ -62,12 +62,6 @@ void	free_exec(t_mini_data	*data, t_exec	*exec)
 	{
 		close_fd_array(exec->out_fd, exec->cmd_num);
 		free(exec->out_fd);
-	}
-	if (exec->pipe)
-	{
-		close_all_pipes(data);
-		free_all_pipes(data);
-		free(exec->pipe);
 	}
 	if (exec->pid)
 		free(exec->pid);
