@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:26:05 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 15:38:51 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 15:46:07 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static int	redirect_single_cmd_error_infile(t_mini_data *data,
 	if (data->exec.cmd_num > 1 || cmd->builtin == NO_BLTIN)
 		exit_with_error(data, cmd->infile[i]);
 	else
-		ft_dprintf(2, "minishell: %s: %s\n", cmd->infile[i], strerror(errno));
+		ft_dprintf(2, EXEC_ERR_FILE, cmd->infile[i], strerror(errno));
 	return (0);
 }
 
@@ -49,7 +49,7 @@ static int	redirect_single_cmd_error_outfile(t_mini_data *data,
 	if (data->exec.cmd_num > 1 || cmd->builtin == NO_BLTIN)
 		exit_with_error(data, cmd->outfile[i]);
 	else
-		ft_dprintf(2, "minishell: %s: %s\n", cmd->outfile[i], strerror(errno));
+		ft_dprintf(2, EXEC_ERR_FILE, cmd->outfile[i], strerror(errno));
 	return (0);
 }
 

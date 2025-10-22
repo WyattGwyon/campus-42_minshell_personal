@@ -6,14 +6,11 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:15:45 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 03:53:36 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 15:41:32 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
-
-#define EOF_WARN_1 "minishell: here-document at line %d"
-#define EOF_WARN_2 " delimited by end-of-file (wanted `%s')\n"
 
 static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i, int j);
 static void	heredoc_fork(t_mini_data *data,
@@ -127,7 +124,7 @@ static void	write_until_lim(t_mini_data *data, int fd, char	*lim, int exp)
 		line = ft_get_next_line(0, 0);
 		if (!line)
 		{
-			ft_dprintf(2, EOF_WARN_1 EOF_WARN_2, lines_n, lim);
+			ft_dprintf(2, HD_EOF_WARN_1 HD_EOF_WARN_2, lines_n, lim);
 			break ;
 		}
 		lines_n++;

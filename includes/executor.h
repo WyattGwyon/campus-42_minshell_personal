@@ -6,12 +6,19 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:13:46 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 05:14:39 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 15:45:44 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef EXECUTOR_H
 # define EXECUTOR_H
+
+#define HD_EOF_WARN_1 "minishell: here-document at line %d"
+#define HD_EOF_WARN_2 " delimited by end-of-file (wanted `%s')\n"
+#define EXEC_SIGQUIT_MSG "Quit (core NOT dumped)\n"
+#define EXEC_ERR_PERM "minishell: permission denied: %s\n"
+#define EXEC_ERR_CMDNF "minishell: command not found: %s\n"
+#define EXEC_ERR_FILE "minishell: %s: %s\n"
 
 typedef enum e_builtin
 {

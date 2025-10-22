@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 19:02:25 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 05:17:08 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 15:44:53 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,13 +85,13 @@ static void	child_process(t_mini_data	*data, t_cmd	*cmd, int i)
 	cmd->cmd_path = get_cmd_path(data, cmd->args[0]);
 	if (!cmd->cmd_path)
 	{
-		ft_dprintf(2, "minishell: command not found: %s\n", cmd->args[0]);
+		ft_dprintf(2, EXEC_ERR_CMDNF, cmd->args[0]);
 		clean_all_data(data);
 		exit(127);
 	}
 	if (execve(cmd->cmd_path, cmd->args, data->envp) != 0)
 	{
-		ft_dprintf(2, "minishell: permission denied: %s\n", cmd->args[0]);
+		ft_dprintf(2, EXEC_ERR_PERM, cmd->args[0]);
 		clean_all_data(data);
 		exit(127);
 	}
@@ -118,7 +118,7 @@ static void	get_last_exit_code(t_mini_data	*data)
 		else if (WTERMSIG(status) == SIGQUIT)
 		{
 			data->last_exit_code = 131;
-			ft_dprintf(2, "Quit (core NOT dumped)\n");
+			ft_dprintf(2, EXEC_SIGQUIT_MSG);
 		}
 	}
 	else
