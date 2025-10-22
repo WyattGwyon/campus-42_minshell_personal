@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 19:02:25 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/23 00:27:27 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/23 00:45:56 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,16 +50,15 @@ static void	fork_all_commands(t_mini_data	*data, t_cmd	*cmd)
 
 	i = 0;
 	safe_pipe(data, data->exec.err_p);
-	close(data->exec.err_p[W]);
 	while (i < data->exec.cmd_num && cmd)
 	{
 		if (i < data->exec.cmd_num - 1)
-			safe_pipe(data, data->exec.p);
+		safe_pipe(data, data->exec.p);
 		data->exec.pid[i] = safe_fork(data);
 		if (data->exec.pid[i] == 0)
-			child_process(data, cmd, i);
+		child_process(data, cmd, i);
 		if (data->exec.prev_fd != -1)
-			close(data->exec.prev_fd);
+		close(data->exec.prev_fd);
 		if (i < data->exec.cmd_num - 1)
 		{
 			close(data->exec.p[W]);
@@ -69,7 +68,8 @@ static void	fork_all_commands(t_mini_data	*data, t_cmd	*cmd)
 		cmd = cmd->next;
 	}
 	if (data->exec.prev_fd != -1)
-		close(data->exec.prev_fd);
+	close(data->exec.prev_fd);
+	close(data->exec.err_p[W]);
 }
 
 static void	child_process(t_mini_data	*data, t_cmd	*cmd, int i)
