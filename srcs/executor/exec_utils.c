@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:31:50 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 05:20:27 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/23 00:30:08 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,10 +42,11 @@ void	handle_pipes(t_mini_data *data, int i)
 	}
 	if (i < data->exec.cmd_num - 1)
 	{
-		safe_dup2(data, data->exec.p[1], STDOUT_FILENO);
-		close(data->exec.p[0]);
-		close(data->exec.p[1]);
+		safe_dup2(data, data->exec.p[W], STDOUT_FILENO);
+		close(data->exec.p[R]);
+		close(data->exec.p[W]);
 	}
+	handle_pipeline_stderr(data);
 }
 
 void	restore_std_fds(t_mini_data	*data)

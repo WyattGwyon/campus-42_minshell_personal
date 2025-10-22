@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 19:02:25 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 15:44:53 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/23 00:27:27 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,8 @@ static void	fork_all_commands(t_mini_data	*data, t_cmd	*cmd)
 	int	i;
 
 	i = 0;
+	safe_pipe(data, data->exec.err_p);
+	close(data->exec.err_p[W]);
 	while (i < data->exec.cmd_num && cmd)
 	{
 		if (i < data->exec.cmd_num - 1)
@@ -60,8 +62,8 @@ static void	fork_all_commands(t_mini_data	*data, t_cmd	*cmd)
 			close(data->exec.prev_fd);
 		if (i < data->exec.cmd_num - 1)
 		{
-			close(data->exec.p[1]);
-			data->exec.prev_fd = data->exec.p[0];
+			close(data->exec.p[W]);
+			data->exec.prev_fd = data->exec.p[R];
 		}
 		i++;
 		cmd = cmd->next;
@@ -122,9 +124,8 @@ static void	get_last_exit_code(t_mini_data	*data)
 		}
 	}
 	else
-	{
 		data->last_exit_code = WEXITSTATUS(status);
-	}
+	print_pipeline_stderr(data);
 }
 
 static int	execute_builtin(t_mini_data	*data, t_cmd	*cmd, int i)
