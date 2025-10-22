@@ -98,24 +98,33 @@ void	load_state_functions(int (*state_functions[])(t_mini_data	*data, t_cmd	*cmd
 	state_functions[EXIT] = NULL;
 }
 
-void	move_to_next_state(t_mini_data	*data, int	*state)
+void    move_to_next_state(t_mini_data  *data, int  *state)
 {
-	int token;
-	const int	map[6][3] = {
-		{1, 3, 4},
-		{1, 3, 5},
-		{1, 3, 5},
-		{2, 4, 4},
-		{4, 4, 4},
-		{5, 5, 5}
-	};
-	if (data->tokens->type <= HD_LIM_EXP)
-		token = 0;
-	else if (data->tokens->type == PIPE)
-		token = 2;
-	else if (data->tokens->type >= REDIR_HD && data->tokens->type <= REDIR_OUT_A)
-		token = 1;
-	*state = map[*state][token];
+    int         token;
+    int         new_state;
+    t_tkn     	*next_token;
+    const int   map[6][3] = {
+        {1, 3, 4},
+        {1, 3, 5},
+        {1, 3, 5},
+        {2, 4, 4},
+        {4, 4, 4},
+        {5, 5, 5}
+    };
+
+    if (data->tokens->type <= HD_LIM_EXP)
+        token = 0;
+    else if (data->tokens->type == PIPE)
+        token = 2;
+    else
+        token = 1;
+    new_state = map[*state][token];
+    next_token = data->tokens->next;
+    if (new_state == EXIT && next_token == NULL)
+        new_state = ERROR;
+    if (new_state == REDIR && next_token == NULL)
+        new_state = ERROR;
+    *state = new_state;
 }
 
 void parse_automata(t_mini_data *data)
@@ -125,44 +134,27 @@ void parse_automata(t_mini_data *data)
     int     curr_state;
 
     load_state_functions(state_funcs); 
-    while (data->tokens) // Finché ci sono token
+    while (data->tokens)
     {
         cmd = safe_calloc(data, 1, sizeof(t_cmd));
         curr_state = START;
         while (data->tokens && curr_state != ERROR)
         {
             move_to_next_state(data, &curr_state);
-            if (curr_state == EXIT) // Trovato un pipe, fine di questo cmd
+            if (curr_state == EXIT)
                 break;
             if (state_funcs[curr_state] != NULL)
                 state_funcs[curr_state](data, cmd);
-            if (curr_state == ERROR) // L'azione ha riportato un errore
+            if (curr_state == ERROR)
             {
                 free_cmd(&cmd);
                 return (free_cmd_list(&data->commands));
             }
-            shift_token(&data->tokens); // Consuma il token
-        }
-        if (curr_state == EXIT)
-        {
             shift_token(&data->tokens);
-            if (!data->tokens)
-            {
-                automa_syntax_error(data, cmd); // Errore, pipe a fine linea
-                free_cmd(&cmd); // Libera il cmd corrente (es. 'echo hi')
-                return (free_cmd_list(&data->commands)); // Libera tutto
-            }
-        }
-        else if (!data->tokens)
-        {
-            if (curr_state == REDIR) // Es. "ls >" o "echo hi | >"
-            {
-                automa_syntax_error(data, cmd); // Errore, manca file dopo redir
-                free_cmd(&cmd); // Libera il cmd corrente (es. quello vuoto)
-                return (free_cmd_list(&data->commands));
-            }
         }
         cmd->builtin = is_cmd_builtin(cmd);
         append_command(data, &cmd);
+        if (curr_state == EXIT && data->tokens)
+            shift_token(&data->tokens);
     }
 }
