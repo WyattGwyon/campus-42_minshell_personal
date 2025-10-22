@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:34:05 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 03:48:38 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 01:45:17 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,10 @@ typedef enum e_heredoc_type
 typedef struct s_command_list
 {
 	char					**args;
-	char					*infile;
+	char					**infile;
 	char					**outfile;
 	int						*write_mode;
-	t_hdoc_tp				is_heredoc;
+	t_hdoc_tp				*is_heredoc;
 	char					*cmd_path;
 	t_builtin				builtin;
 	struct s_command_list	*next;

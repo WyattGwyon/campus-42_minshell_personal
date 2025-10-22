@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 01:51:04 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/17 03:42:11 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 01:53:04 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,16 +57,14 @@ int	handle_input_redirection(t_mini_data	*data, t_cmd *cmd)
 	if (curr_token->type == REDIR_HD)
 	{
 		if (next_token->type == HD_LIM)
-			cmd->is_heredoc = LIT_HDOC;
+			*cmd->is_heredoc = LIT_HDOC;
 		else
-			cmd->is_heredoc = EXP_HDOC;
+			*cmd->is_heredoc = EXP_HDOC;
 	}
 	else
 		cmd->is_heredoc = 0;
 	shift_token(&data->tokens);
-	if (cmd->infile)
-		ft_multifree(1, &cmd->infile);
-	cmd->infile = safe_strdup(data, next_token->token);
+	add_curr_token_to_array(data, &cmd->infile);
 	return (1);
 }
 

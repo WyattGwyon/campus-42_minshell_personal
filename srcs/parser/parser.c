@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 22:08:52 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 03:48:20 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 01:14:23 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void	parse_tokens(t_mini_data	*data)
 		new = safe_calloc(data, 1, sizeof(t_cmd));
 		if (!new_fill_single_command(data, new))
 			return (free_cmd(&new));
-		new->builtin = is_cmd_builtin(new->args[0]);
+		new->builtin = is_cmd_builtin(new);
 		append_command(data, &new);
 		if (!data->tokens || data->tokens->type != PIPE)
 			break ;

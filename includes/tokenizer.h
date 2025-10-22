@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:51:36 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 01:57:13 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 00:36:02 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@ typedef enum e_token_type
 {
 	TOKEN,
 	INFILE_NM,
-	OUTFILE_NM,
+	OUTF_TR_NM,
+	OUTF_AP_NM,
 	HD_LIM,
 	HD_LIM_EXP,
 	REDIR_HD,

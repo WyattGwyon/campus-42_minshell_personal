@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 03:00:21 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 03:48:45 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 00:25:27 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ static int	event(void)
 {
 	return (0);
 }
+
 
 void	input_loop(t_mini_data	*data)
 {
@@ -37,7 +38,8 @@ void	input_loop(t_mini_data	*data)
 		if (*data->prompt_d.line)
 			add_history(data->prompt_d.line);
 		//print_tokens(data); //debug
-		parse_tokens(data);
+		parse_automata(data);
+		//parse_tokens(data);
 		//print_commands(data->commands); //debug 
 		execute_commands(data);
 		free_tokens_list(&data->tokens);

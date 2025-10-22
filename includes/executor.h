@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:13:46 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 01:18:36 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 01:13:49 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void		execute_commands(t_mini_data *data);
 void		process_heredocs(t_mini_data *data, t_exec *exec);
 int			handle_redirections(t_mini_data *data, t_cmd *cmd, int i);
 void		handle_pipes(t_mini_data *data, int i);
-t_builtin	is_cmd_builtin(const char *cmd);
+t_builtin	is_cmd_builtin(t_cmd *cmd);
 void		close_all_pipes(t_mini_data *data);
 void		free_all_pipes(t_mini_data *data);
 void		restore_std_fds(t_mini_data *data);

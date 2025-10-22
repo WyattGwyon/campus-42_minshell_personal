@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 07:58:51 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/16 08:01:54 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 00:37:17 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,9 +60,10 @@ t_tkn_tp	get_token_type(t_tkn	*prev_tkn, char	*curr_tkn, int state)
 	}
 	else if (prev_tkn && prev_tkn->type == REDIR_INF)
 		tp = INFILE_NM;
-	else if (prev_tkn && (prev_tkn->type == REDIR_OUT_A
-			|| prev_tkn->type == REDIR_OUT_T))
-		tp = OUTFILE_NM;
+	else if (prev_tkn && prev_tkn->type == REDIR_OUT_A)
+		tp = OUTF_AP_NM;
+	else if (prev_tkn && prev_tkn->type == REDIR_OUT_T)
+		tp = OUTF_TR_NM;
 	else
 		tp = TOKEN;
 	return (tp);

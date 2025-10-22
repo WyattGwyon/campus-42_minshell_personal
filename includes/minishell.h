@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 03:37:34 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 00:25:34 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,5 +56,6 @@ extern volatile sig_atomic_t	g_last_signal;
 void		print_commands(t_cmd *cmd);
 void		print_tokens(t_mini_data *data);
 void		input_loop(t_mini_data	*data);
+void	parse_automata(t_mini_data	*data);
 
 #endif

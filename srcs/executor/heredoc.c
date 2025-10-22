@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:15:45 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/18 00:13:37 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 02:55:03 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,35 +15,38 @@
 #define EOF_WARN_1 "minishell: here-document at line %d"
 #define EOF_WARN_2 " delimited by end-of-file (wanted `%s')\n"
 
-static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i);
-static void	heredoc_fork(t_mini_data *data, char	*hd_path, t_cmd	*cmd);
+static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i, int j);
+static void	heredoc_fork(t_mini_data *data, char	*hd_path, t_cmd	*cmd, int j);
 static char	*join_heredoc_path(t_mini_data	*data, int i);
 static void	write_until_lim(t_mini_data *data, int fd, char	*lim, int exp);
 
 void	process_heredocs(t_mini_data	*data, t_exec *exec)
 {
 	int		i;
+	int		j;
 	t_cmd	*cmd;
 
 	i = 0;
 	cmd = data->commands;
 	while (i < exec->cmd_num)
 	{
-		if (cmd->is_heredoc)
+		j = 0;
+		while (cmd->is_heredoc && (int)cmd->is_heredoc[j] > 0)
 		{
-			heredoc_file(data, cmd, i);
+			heredoc_file(data, cmd, i, j);
 			if (!cmd->infile)
 			{
 				free_cmd_list(&data->commands);
 				return ;
 			}
+			j++;
 		}
 		i++;
 		cmd = cmd->next;
 	}
 }
 
-static void	heredoc_fork(t_mini_data *data, char	*hd_path, t_cmd	*cmd)
+static void	heredoc_fork(t_mini_data *data, char	*hd_path, t_cmd	*cmd, int j)
 {
 	int	fd_hd;
 
@@ -54,17 +57,17 @@ static void	heredoc_fork(t_mini_data *data, char	*hd_path, t_cmd	*cmd)
 		ft_dprintf(2, "minishell: heredoc: %s\n", strerror(errno));
 		return (ft_multifree(2, &hd_path, &cmd->infile));
 	}
-	if (cmd->is_heredoc == LIT_HDOC)
-		write_until_lim(data, fd_hd, cmd->infile, 0);
+	if (cmd->is_heredoc[j] == LIT_HDOC)
+		write_until_lim(data, fd_hd, cmd->infile[j], 0);
 	else
-		write_until_lim(data, fd_hd, cmd->infile, 1);
+		write_until_lim(data, fd_hd, cmd->infile[j], 1);
 	close(fd_hd);
 	ft_multifree(1, &hd_path);
 	clean_all_data(data);
 	exit(0);
 }
 
-static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i)
+static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i, int j)
 {
 	int		pid;
 	int		status;
@@ -74,7 +77,7 @@ static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i)
 	hd_path = join_heredoc_path(data, i);
 	signal(SIGINT, SIG_IGN);
 	if (pid == 0)
-		heredoc_fork(data, hd_path, cmd);
+		heredoc_fork(data, hd_path, cmd, j);
 	waitpid(pid, &status, 0);
 	if (WIFSIGNALED(status))
 	{
@@ -82,13 +85,13 @@ static void	heredoc_file(t_mini_data	*data, t_cmd	*cmd, int i)
 		{
 			data->last_exit_code = 130;
 			unlink(hd_path);
-			ft_multifree(2, &hd_path, &cmd->infile);
+			ft_multifree(2, &hd_path, &cmd->infile[j]);
 		}
 	}
 	else
 	{
-		free(cmd->infile);
-		cmd->infile = hd_path;
+		free(cmd->infile[j]);
+		cmd->infile[j] = hd_path;
 	}
 	signal(SIGINT, handle_sigint);
 }

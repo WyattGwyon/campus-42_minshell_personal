@@ -6,29 +6,29 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:31:50 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 20:27:40 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/22 01:31:20 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
 
-t_builtin	is_cmd_builtin(const char *cmd)
+t_builtin	is_cmd_builtin(t_cmd *cmd)
 {
-	if (!cmd)
+	if (!cmd->args)
 		return (NULCMD_BLTIN);
-	if (ft_strcmp(cmd, "echo") == 0)
+	if (ft_strcmp(cmd->args[0], "echo") == 0)
 		return (ECHO_BLTIN);
-	if (ft_strcmp(cmd, "pwd") == 0)
+	if (ft_strcmp(cmd->args[0], "pwd") == 0)
 		return (PWD_BLTIN);
-	if (ft_strcmp(cmd, "exit") == 0)
+	if (ft_strcmp(cmd->args[0], "exit") == 0)
 		return (EXIT_BLTIN);
-	if (ft_strcmp(cmd, "env") == 0)
+	if (ft_strcmp(cmd->args[0], "env") == 0)
 		return (ENV_BLTIN);
-	if (ft_strcmp(cmd, "unset") == 0)
+	if (ft_strcmp(cmd->args[0], "unset") == 0)
 		return (UNSET_BLTIN);
-	if (ft_strcmp(cmd, "export") == 0)
+	if (ft_strcmp(cmd->args[0], "export") == 0)
 		return (EXPORT_BLTIN);
-	if (ft_strcmp(cmd, "cd") == 0)
+	if (ft_strcmp(cmd->args[0], "cd") == 0)
 		return (CD_BLTIN);
 	return (NO_BLTIN);
 }
