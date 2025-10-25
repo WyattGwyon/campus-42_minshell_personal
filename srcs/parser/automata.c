@@ -6,25 +6,26 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 03:44:51 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/25 02:58:22 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/25 03:50:30 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
 
-/* ST\TOK	WORD	REDIR	PIPE 
+/*
+ST\TOK		WORD	REDIR	PIPE 
 
-START		1		3		4
+START		ARG		REDIR	ERROR
 
-ARG			1		3		5
+ARG			ARG		REDIR	EXIT
 
-F_NAME		1		3		5
+F_NAME		ARG		REDIR	EXIT
 
-REDIR		2		4		4
+REDIR		F_NAME	ERROR	ERROR
 
-ERROR		4		4		4
+ERROR		ERROR	ERROR	ERROR
 
-EXIT		5		5		5*/
+EXIT		EXIT	EXIT	EXIT	*/
 
 static void	automa_add_filename(t_mini_data	*data, t_cmd	*cmd)
 {
@@ -53,7 +54,7 @@ static void	automa_add_filename(t_mini_data	*data, t_cmd	*cmd)
 	}
 }
 
-static void	automa_syntax_error(t_mini_data	*data,	t_cmd	*cmd)
+static void	automa_syntax_error(t_mini_data	*data, t_cmd	*cmd)
 {
 	(void)cmd;
 	report_parser_syntax_error(data);
@@ -65,9 +66,9 @@ static void	load_state_functions(
 	state_functions[START] = NULL;
 	state_functions[ARG] = automa_add_arg;
 	state_functions[F_NAME] = automa_add_filename;
-	state_functions[REDIR] = NULL;
+	state_functions[REDIR] = automa_takes_a_break;
 	state_functions[ERROR] = automa_syntax_error;
-	state_functions[EXIT] = NULL;
+	state_functions[EXIT] = automa_rmv_pipe;
 }
 
 static void	move_to_next_state(t_mini_data	*data, int	*state)
@@ -75,12 +76,12 @@ static void	move_to_next_state(t_mini_data	*data, int	*state)
 	int			token;
 	int			new_state;
 	const int	map[6][3] = {
-	{1, 3, 4},
-	{1, 3, 5},
-	{1, 3, 5},
-	{2, 4, 4},
-	{4, 4, 4},
-	{5, 5, 5}
+	{ARG, REDIR, ERROR},
+	{ARG, REDIR, EXIT},
+	{ARG, REDIR, EXIT},
+	{F_NAME, ERROR, ERROR},
+	{ERROR, ERROR, ERROR},
+	{EXIT, EXIT, EXIT}
 	};
 
 	if (data->tokens->type == PIPE)
@@ -108,21 +109,19 @@ void	parse_automata(t_mini_data *data)
 	{
 		data->tmp_cmd = safe_calloc(data, 1, sizeof(t_cmd));
 		curr_state = START;
-		while (data->tokens && curr_state != ERROR)
+		while (data->tokens)
 		{
 			move_to_next_state(data, &curr_state);
+			state_funcs[curr_state](data, data->tmp_cmd);
 			if (curr_state == EXIT)
 				break ;
-			if (state_funcs[curr_state] != NULL)
-				state_funcs[curr_state](data, data->tmp_cmd);
 			if (curr_state == ERROR)
-				return (free_cmd(&data->tmp_cmd), free_cmd_list(&data->commands));
+				return (free_cmd(&data->tmp_cmd),
+					free_cmd_list(&data->commands));
 			shift_token(&data->tokens);
 		}
 		data->tmp_cmd->builtin = is_cmd_builtin(data->tmp_cmd);
 		append_command(data, &data->tmp_cmd);
 		data->tmp_cmd = NULL;
-		if (curr_state == EXIT && data->tokens)
-			shift_token(&data->tokens);
 	}
 }

@@ -6,7 +6,7 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/10/23 00:28:17 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/10/25 03:42:22 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,7 +48,8 @@ SRCS = 	srcs/main.c \
 		srcs/tokenizer/expansion.c \
 		srcs/parser/params.c \
 		srcs/parser/automata.c \
-		srcs/parser/automata_utils.c
+		srcs/parser/automata_utils.c \
+		srcs/parser/automata_more_utils.c
 OBJS = $(SRCS:.c=.o)
 DEBUG_OBJS = $(SRCS:.c=.debug.o)
 HEADER = includes/minishell.h

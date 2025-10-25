@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:34:05 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 04:10:04 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/25 03:41:36 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@ typedef enum e_builtin				t_builtin;
 
 void		parse_tokens(t_mini_data	*data);
 void		parse_automata(t_mini_data	*data);
+void		automa_takes_a_break(t_mini_data	*data, t_cmd	*cmd);
+void		automa_rmv_pipe(t_mini_data *data, t_cmd	*cmd);
 void		automa_add_arg(t_mini_data	*data, t_cmd	*cmd);
 void		add_heredoc_type(t_mini_data *data,
 				t_hdoc_tp	**heredocs, t_hdoc_tp type);
