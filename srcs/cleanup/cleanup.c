@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 01:52:49 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 05:04:19 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/25 02:41:23 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,5 +69,5 @@ void	clean_all_data(t_mini_data	*data)
 	free_exec(&data->exec);
 	free_cwd(data);
 	rl_clear_history();
-	ft_multifree(1, &data->tkn_buffer);
+	ft_multifree(2, &data->tkn_buffer, &data->tmp_cmd);
 }

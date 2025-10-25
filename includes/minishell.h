@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 02:58:11 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 04:03:21 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/25 02:39:03 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ typedef struct s_minishell_data
 	char						*tkn_buffer;
 	size_t						buf_size;
 	t_cmd						*commands;
+	t_cmd						*tmp_cmd;
 	t_env						*env;
 	t_exec						exec;
 	char						**envp;

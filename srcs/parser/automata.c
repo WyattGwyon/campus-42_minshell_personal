@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 03:44:51 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 04:07:10 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/25 02:58:22 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,14 +100,13 @@ static void	move_to_next_state(t_mini_data	*data, int	*state)
 
 void	parse_automata(t_mini_data *data)
 {
-	t_cmd	*cmd;
-	void	(*state_funcs[6])(t_mini_data *data, t_cmd *cmd);
+	void	(*state_funcs[6])(t_mini_data *, t_cmd *);
 	int		curr_state;
 
 	load_state_functions(state_funcs);
 	while (data->tokens)
 	{
-		cmd = safe_calloc(data, 1, sizeof(t_cmd));
+		data->tmp_cmd = safe_calloc(data, 1, sizeof(t_cmd));
 		curr_state = START;
 		while (data->tokens && curr_state != ERROR)
 		{
@@ -115,13 +114,14 @@ void	parse_automata(t_mini_data *data)
 			if (curr_state == EXIT)
 				break ;
 			if (state_funcs[curr_state] != NULL)
-				state_funcs[curr_state](data, cmd);
+				state_funcs[curr_state](data, data->tmp_cmd);
 			if (curr_state == ERROR)
-				return (free_cmd(&cmd), free_cmd_list(&data->commands));
+				return (free_cmd(&data->tmp_cmd), free_cmd_list(&data->commands));
 			shift_token(&data->tokens);
 		}
-		cmd->builtin = is_cmd_builtin(cmd);
-		append_command(data, &cmd);
+		data->tmp_cmd->builtin = is_cmd_builtin(data->tmp_cmd);
+		append_command(data, &data->tmp_cmd);
+		data->tmp_cmd = NULL;
 		if (curr_state == EXIT && data->tokens)
 			shift_token(&data->tokens);
 	}
