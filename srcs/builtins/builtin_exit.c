@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:38:49 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/27 18:57:25 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:33:01 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,22 +18,24 @@ int	builtin_exit(t_mini_data	*data, char	**args)
 {
 	int	exit_code;
 
+	ft_dprintf(1, "exit\n");
 	if (!args[1])
 		exit_code = 0;
-	else if (args[2])
-	{
-		ft_dprintf(2, ERR_EXIT_ARGS_N);
-		exit_code = 2;
-	}
-	else if (args[1] && str_isnum(args[1]))
-		exit_code = ft_atoi(args[1]);
-	else
+	else if (!str_isnum(args[1]))
 	{
 		ft_dprintf(2, ERR_EXIT_INV_ARG, args[1]);
 		exit_code = 2;
 	}
+	else
+	{
+		exit_code = ft_atoi(args[1]);
+		if (args[2])
+		{
+			ft_dprintf(STDERR_FILENO, ERR_EXIT_ARGS_N);
+			return (1);
+		}
+	}
 	clean_all_data(data);
-	ft_dprintf(1, "exit\n");
 	exit(exit_code);
 }
 
