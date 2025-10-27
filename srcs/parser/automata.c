@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 03:44:51 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/28 00:09:17 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:47:07 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,5 +119,10 @@ void	parse_automata(t_mini_data *data)
 		data->tmp_cmd->builtin = is_cmd_builtin(data->tmp_cmd);
 		append_command(data, &data->tmp_cmd);
 		data->tmp_cmd = NULL;
+		if (curr_state == PIP_S && data->tokens->type == END)
+        {
+            report_parser_syntax_error(data);
+            return (free_cmd_list(&data->commands));
+        }
 	}
 }

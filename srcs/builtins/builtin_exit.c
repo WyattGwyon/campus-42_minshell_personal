@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:38:49 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/28 00:33:01 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:50:02 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@ int	builtin_exit(t_mini_data	*data, char	**args)
 {
 	int	exit_code;
 
-	ft_dprintf(1, "exit\n");
+	if (isatty(STDIN_FILENO))
+		ft_dprintf(1, "exit\n");
 	if (!args[1])
 		exit_code = 0;
 	else if (!str_isnum(args[1]))

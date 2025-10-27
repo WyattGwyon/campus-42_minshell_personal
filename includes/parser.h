@@ -6,14 +6,14 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:34:05 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/27 23:58:00 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:41:21 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSER_H
 # define PARSER_H
 
-# define P_SYNT_ERR "minishell: syntax error"
+# define P_SYNT_ERR "minishell: syntax error\n"
 
 typedef enum e_parser_states
 {
