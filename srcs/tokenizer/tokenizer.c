@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 05:01:03 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 01:53:56 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:18:41 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,7 @@ void	tokenizer(t_mini_data	*data,	char	*input)
 		else
 			new_token_normal(data, &input, NORM);
 	}
+	append_token(data, NULL, END);
 	new_expand_tokens(data);
 }
 

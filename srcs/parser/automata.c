@@ -6,26 +6,24 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 03:44:51 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/27 15:15:55 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:09:17 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
 
 /*
-ST\TOK		WORD	REDIR	PIPE 
+ST\TOK		WORD	REDIR	PIPE	END
 
-START		ARG		REDIR	ERROR
+START		ARG		REDIR	ERROR	EXIT
 
-ARG			ARG		REDIR	EXIT
+ARG			ARG		REDIR	PIPE	EXIT
 
-F_NAME		ARG		REDIR	EXIT
+F_NAME		ARG		REDIR	PIPE	EXIT
 
-REDIR		F_NAME	ERROR	ERROR
+REDIR		F_NAME	ERROR	ERROR	ERROR
 
-ERROR		ERROR	ERROR	ERROR
-
-EXIT		EXIT	EXIT	EXIT	*/
+ERROR		ERROR	ERROR	ERROR	ERROR	*/
 
 static void	automa_add_filename(t_mini_data	*data, t_cmd	*cmd)
 {
@@ -68,52 +66,50 @@ static void	load_state_functions(
 	state_functions[F_NAME] = automa_add_filename;
 	state_functions[REDIR] = automa_takes_a_break;
 	state_functions[ERROR] = automa_syntax_error;
-	state_functions[EXIT] = automa_rmv_pipe;
+	state_functions[PIP_S] = automa_rmv_pipe;
+	state_functions[EXIT] = automa_takes_a_break;
 }
 
 static void	move_to_next_state(t_mini_data	*data, int	*state)
 {
 	int			token;
 	int			new_state;
-	const int	map[6][3] = {
-	{ARG, REDIR, ERROR},
-	{ARG, REDIR, EXIT},
-	{ARG, REDIR, EXIT},
-	{F_NAME, ERROR, ERROR},
-	{ERROR, ERROR, ERROR},
-	{EXIT, EXIT, EXIT}
+	const int	map[5][4] = {
+	{ARG, REDIR, ERROR, EXIT},
+	{ARG, REDIR, PIP_S, EXIT},
+	{ARG, REDIR, PIP_S, EXIT},
+	{F_NAME, ERROR, ERROR, ERROR},
+	{ERROR, ERROR, ERROR, ERROR}
 	};
 
-	if (data->tokens->type == PIPE)
-		token = 2;
-	else if (data->tokens->type >= REDIR_HD
-		&& data->tokens->type <= REDIR_OUT_A)
-		token = 1;
-	else
-		token = 0;
-	new_state = map[*state][token];
-	if (new_state == EXIT && !data->tokens->next)
-		new_state = ERROR;
-	if (new_state == REDIR && !data->tokens->next)
-		new_state = ERROR;
-	*state = new_state;
+if (data->tokens->type == END)
+        token = 3;
+    else if (data->tokens->type == PIPE)
+        token = 2;
+    else if (data->tokens->type >= REDIR_HD
+        && data->tokens->type <= REDIR_OUT_A)
+        token = 1;
+    else
+        token = 0;
+    new_state = map[*state][token];
+    *state = new_state;
 }
 
 void	parse_automata(t_mini_data *data)
 {
-	void	(*state_funcs[6])(t_mini_data *, t_cmd *);
+	void	(*state_funcs[7])(t_mini_data *, t_cmd *);
 	int		curr_state;
 
 	load_state_functions(state_funcs);
-	while (data->tokens)
+	while (data->tokens && data->tokens->type != END)
 	{
 		data->tmp_cmd = safe_calloc(data, 1, sizeof(t_cmd));
 		curr_state = START;
-		while (data->tokens)
+		while (1)
 		{
 			move_to_next_state(data, &curr_state);
 			state_funcs[curr_state](data, data->tmp_cmd);
-			if (curr_state == EXIT)
+			if (curr_state == EXIT || curr_state == PIP_S)
 				break ;
 			if (curr_state == ERROR)
 				return (free_cmd(&data->tmp_cmd),

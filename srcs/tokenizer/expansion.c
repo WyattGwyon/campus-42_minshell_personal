@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 07:38:30 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/17 04:55:16 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:20:56 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,8 @@ void	new_expand_tokens(t_mini_data	*data)
 	while (token)
 	{
 		data->buf_size = MAX_TOKEN_LEN;
-		expand_single_token(data, token);
+		if (ft_strchr(token->token, '$'))
+			expand_single_token(data, token);
 		if (ft_strchr(token->token, '"') || ft_strchr(token->token, '\''))
 		{
 			tmp = remove_quotes(data, token->token);

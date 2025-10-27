@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:34:05 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/25 03:41:36 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/27 23:58:00 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ typedef enum e_parser_states
 	F_NAME,
 	REDIR,
 	ERROR,
+	PIP_S,
 	EXIT,
 }	t_prs_st;
 

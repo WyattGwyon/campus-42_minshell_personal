@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:51:36 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 00:36:02 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 00:00:58 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,8 @@ typedef enum e_token_type
 	REDIR_INF,
 	REDIR_OUT_T,
 	REDIR_OUT_A,
-	PIPE
+	PIPE,
+	END
 }	t_tkn_tp;
 
 typedef enum e_tokenizer_states
