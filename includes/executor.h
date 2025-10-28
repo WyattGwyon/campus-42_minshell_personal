@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:13:46 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/28 03:10:23 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/29 00:19:25 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@
 # define HD_EOF_WARN_1 "minishell: here-document at line %d"
 # define HD_EOF_WARN_2 " delimited by end-of-file (wanted `%s')\n"
 # define EXEC_SIGQUIT_MSG "Quit (core NOT dumped)\n"
-# define EXEC_ERR_PERM "minishell: permission denied: %s\n"
-# define EXEC_ERR_CMDNF "minishell: command not found: %s\n"
+# define EXEC_ERR_DIR "minishell: %s: Is a directory\n"
+# define EXEC_ERR_CMDNF "minishell: %s: command not found\n"
 # define EXEC_ERR_FILE "minishell: %s: %s\n"
 
 # define R 0
@@ -44,6 +44,12 @@ typedef struct s_executor_data
 }	t_exec;
 
 void		new_execute_commands(t_mini_data	*data);
+int			new_redir(t_mini_data *data, t_cmd *cmd);
+int			new_builtin(t_mini_data	*data, t_cmd	*cmd);
+void		handle_stdin(t_mini_data *data, int in_fd);
+void		get_final_status(t_mini_data *data, int status);
+void		validate_path_and_exec(t_mini_data *data, t_cmd *cmd);
+void		clean_and_exit(t_mini_data	*data, int exit_code);
 void		process_heredocs(t_mini_data *data, t_exec *exec);
 t_builtin	is_cmd_builtin(t_cmd *cmd);
 void		restore_std_fds(t_mini_data *data);

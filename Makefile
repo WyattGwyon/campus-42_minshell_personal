@@ -6,13 +6,13 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/10/28 03:35:30 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/10/29 00:03:54 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
 CC = cc
-CFLAGS = -g3 -Wall -Wextra -Werror -Iincludes -Ilibft/includes #-fsanitize=address
+CFLAGS = -g3 -Wall -Wextra -Werror -Iincludes -Ilibft/includes -fsanitize=address
 SRCS = 	srcs/main.c \
 		srcs/builtins/builtin_cd.c \
 		srcs/builtins/builtin_echo.c \
@@ -30,6 +30,7 @@ SRCS = 	srcs/main.c \
 		srcs/executor/heredoc_expansion.c \
 		srcs/executor/executor.c \
 		srcs/executor/exec_utils.c \
+		srcs/executor/exec_more_utils.c \
 		srcs/init/init_cwd.c \
 		srcs/init/init_exec.c \
 		srcs/init/init_home.c \

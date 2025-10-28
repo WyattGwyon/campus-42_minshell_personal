@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 07:38:30 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/28 00:20:56 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/29 00:11:05 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,8 @@ static void	expand_single_token(t_mini_data	*data, t_tkn	*token)
 		}
 	}
 	ft_multifree(1, &token->token);
-	token->token = safe_strdup(data, data->tkn_buffer);
+	if (*data->tkn_buffer)
+		token->token = safe_strdup(data, data->tkn_buffer);
 	ft_multifree(1, &data->tkn_buffer);
 }
 

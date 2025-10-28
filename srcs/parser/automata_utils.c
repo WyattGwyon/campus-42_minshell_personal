@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 04:05:39 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 04:10:58 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/29 00:36:35 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ void	add_curr_token_to_array(t_mini_data	*data, char	***arr)
 	int	i;
 
 	i = 0;
+	if (!data->tokens->token)
+		return ;
 	if (!*arr)
 	{
 		*arr = safe_calloc(data, 2, sizeof(char *));

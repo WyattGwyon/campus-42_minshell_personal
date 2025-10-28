@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 03:45:41 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/21 00:53:24 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 23:59:47 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,4 +29,11 @@ int	builtin_env(t_mini_data	*data, char **args)
 		env = env->next;
 	}
 	return (0);
+}
+
+int	builtin_null_cmd(t_mini_data *data, char **args)
+{
+	(void)data;
+	(void)args;
+	return (data->last_exit_code);
 }
