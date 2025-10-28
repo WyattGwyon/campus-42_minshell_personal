@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 23:52:50 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 05:03:42 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 03:09:15 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,18 +53,6 @@ void	free_exec(t_exec	*exec)
 		close(exec->orig_stdin);
 	if (exec->orig_stdout > 2)
 		close(exec->orig_stdout);
-	if (exec->in_fd)
-	{
-		close_fd_array(exec->in_fd, exec->cmd_num);
-		free(exec->in_fd);
-	}
-	if (exec->out_fd)
-	{
-		close_fd_array(exec->out_fd, exec->cmd_num);
-		free(exec->out_fd);
-	}
-	if (exec->pid)
-		free(exec->pid);
 	if (exec->all_paths)
 		free_array(exec->all_paths);
 	ft_bzero(exec, sizeof(t_exec));

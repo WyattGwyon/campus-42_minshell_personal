@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 23:45:54 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/14 19:41:15 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 03:32:01 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,5 +47,6 @@ void	append_command(t_mini_data	*data, t_cmd	**cmd)
 	t_cmd	*new;
 
 	new = *cmd;
+	new->builtin = is_cmd_builtin(new);
 	append_to_list((void **)&data->commands, new, offsetof(t_cmd, next));
 }

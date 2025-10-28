@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:31:50 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/23 00:43:05 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 03:07:35 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,41 +33,12 @@ t_builtin	is_cmd_builtin(t_cmd *cmd)
 	return (NO_BLTIN);
 }
 
-void	handle_pipes(t_mini_data *data, int i)
-{
-	if (data->exec.prev_fd != -1)
-	{
-		safe_dup2(data, data->exec.prev_fd, STDIN_FILENO);
-		close(data->exec.prev_fd);
-	}
-	if (i < data->exec.cmd_num - 1)
-	{
-		safe_dup2(data, data->exec.p[W], STDOUT_FILENO);
-		close(data->exec.p[R]);
-		close(data->exec.p[W]);
-	}
-	handle_pipeline_stderr(data);
-}
-
 void	restore_std_fds(t_mini_data	*data)
 {
 	safe_dup2(data, data->exec.orig_stdin, STDIN_FILENO);
 	close(data->exec.orig_stdin);
 	safe_dup2(data, data->exec.orig_stdout, STDOUT_FILENO);
 	close(data->exec.orig_stdout);
-}
-
-void	close_fd_array(int	*fd, int cmd_num)
-{
-	int	i;
-
-	i = 0;
-	while (i < cmd_num)
-	{
-		if (fd[i] != -1 && fd[i] > 2)
-			close(fd[i]);
-		i++;
-	}
 }
 
 char	*get_cmd_path(t_mini_data *data, char	*cmd_name)

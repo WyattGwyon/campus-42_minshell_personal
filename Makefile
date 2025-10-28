@@ -6,7 +6,7 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/10/25 03:42:22 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/10/28 03:35:30 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,9 +29,7 @@ SRCS = 	srcs/main.c \
 		srcs/executor/heredoc.c \
 		srcs/executor/heredoc_expansion.c \
 		srcs/executor/executor.c \
-		srcs/executor/redirections.c \
 		srcs/executor/exec_utils.c \
-		srcs/executor/exec_more_utils.c \
 		srcs/init/init_cwd.c \
 		srcs/init/init_exec.c \
 		srcs/init/init_home.c \

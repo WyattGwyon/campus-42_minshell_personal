@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/20 05:15:45 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/22 15:41:32 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 03:11:49 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,9 @@ void	process_heredocs(t_mini_data	*data, t_exec *exec)
 	t_cmd	*cmd;
 
 	i = 0;
+	(void)exec;
 	cmd = data->commands;
-	while (i < exec->cmd_num)
+	while (cmd)
 	{
 		j = 0;
 		while (cmd->is_heredoc && (int)cmd->is_heredoc[j] > 0)

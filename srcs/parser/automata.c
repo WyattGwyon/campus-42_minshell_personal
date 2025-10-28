@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 03:44:51 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/28 00:47:07 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 03:33:04 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,17 +82,17 @@ static void	move_to_next_state(t_mini_data	*data, int	*state)
 	{ERROR, ERROR, ERROR, ERROR}
 	};
 
-if (data->tokens->type == END)
-        token = 3;
-    else if (data->tokens->type == PIPE)
-        token = 2;
-    else if (data->tokens->type >= REDIR_HD
-        && data->tokens->type <= REDIR_OUT_A)
-        token = 1;
-    else
-        token = 0;
-    new_state = map[*state][token];
-    *state = new_state;
+	if (data->tokens->type == END)
+		token = 3;
+	else if (data->tokens->type == PIPE)
+		token = 2;
+	else if (data->tokens->type >= REDIR_HD
+		&& data->tokens->type <= REDIR_OUT_A)
+		token = 1;
+	else
+		token = 0;
+	new_state = map[*state][token];
+	*state = new_state;
 }
 
 void	parse_automata(t_mini_data *data)
@@ -116,13 +116,10 @@ void	parse_automata(t_mini_data *data)
 					free_cmd_list(&data->commands));
 			shift_token(&data->tokens);
 		}
-		data->tmp_cmd->builtin = is_cmd_builtin(data->tmp_cmd);
 		append_command(data, &data->tmp_cmd);
 		data->tmp_cmd = NULL;
 		if (curr_state == PIP_S && data->tokens->type == END)
-        {
-            report_parser_syntax_error(data);
-            return (free_cmd_list(&data->commands));
-        }
+			return (report_parser_syntax_error(data),
+				free_cmd_list(&data->commands));
 	}
 }
