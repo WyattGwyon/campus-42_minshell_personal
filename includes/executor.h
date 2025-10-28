@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 01:13:46 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/23 00:29:22 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/28 02:38:48 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ typedef struct s_executor_data
 	char	**all_paths;
 }	t_exec;
 
+void		new_execute_commands(t_mini_data	*data);
 void		execute_commands(t_mini_data *data);
 void		process_heredocs(t_mini_data *data, t_exec *exec);
 int			handle_redirections(t_mini_data *data, t_cmd *cmd, int i);
