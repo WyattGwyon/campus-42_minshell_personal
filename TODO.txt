@@ -4,5 +4,6 @@
 	and in a plain terminal, easy fix anyway, if does not work we
 	just revert to the old signal system, imperfect as it is, to 
 	the unexperienced eye it will be just the same. (everyone used
-	the imperfect way of handling those anyway).
+	the imperfect way of handling those anyway) (done, need testing 
+	on 42 pc).
 

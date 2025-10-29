@@ -6,13 +6,13 @@
 #    By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/09 20:22:59 by lde-medi          #+#    #+#              #
-#    Updated: 2025/10/29 00:55:26 by lde-medi         ###   ########.fr        #
+#    Updated: 2025/10/29 03:05:53 by lde-medi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
 CC = cc
-CFLAGS = -g3 -Wall -Wextra -Werror -Iincludes -Ilibft/includes #-fsanitize=address
+CFLAGS = -g3 -Wall -Wextra -Werror -Iincludes -Ilibft/includes
 SRCS = 	srcs/main.c \
 		srcs/builtins/builtin_cd.c \
 		srcs/builtins/builtin_echo.c \
@@ -50,7 +50,6 @@ SRCS = 	srcs/main.c \
 		srcs/parser/automata_utils.c \
 		srcs/parser/automata_more_utils.c
 OBJS = $(SRCS:.c=.o)
-DEBUG_OBJS = $(SRCS:.c=.debug.o)
 HEADER = includes/minishell.h
 LIBFT = libft/libft.a
 
@@ -64,16 +63,8 @@ $(NAME): $(OBJS)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -lreadline -o $(NAME)
 	@echo "$(GREEN)$(NAME) created!$(DEFAULT)"
 
-debug: $(DEBUG_OBJS)
-	@make -C libft --silent
-	@$(CC) $(CFLAGS) $(DEBUG_OBJS) $(LIBFT) -lreadline -o $(NAME)
-	@echo "$(GREEN)$(NAME) created WITH DEBUG FLAG!!$(DEFAULT)"
-
 %.o: %.c $(HEADER)
 	@$(CC) $(CFLAGS) -c $< -o $@
-
-%.debug.o: %.c $(HEADER)
-	@$(CC) $(CFLAGS) -DDEBUG -c $< -o $@
 
 clean:
 	@rm -f $(OBJS)
@@ -84,11 +75,6 @@ fclean: clean
 	@rm -f $(NAME)
 	@make -C libft fclean --silent
 	@echo "$(GREEN)$(NAME) all files deleted!$(DEFAULT)"
-
-dclean: fclean
-	@rm -f $(DEBUG_OBJS)
-	@make -C libft fclean --silent
-	@echo "$(GREEN)debug obj files deleted!$(DEFAULT)"
 
 re: fclean all
 

@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 03:00:21 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/29 02:29:44 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/29 03:04:54 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,6 @@ static int	worst_subject_ever(t_mini_data	*data)
 
 void	input_loop(t_mini_data	*data)
 {
-	if (isatty(STDIN_FILENO))
-		rl_event_hook = event;
 	while (1)
 	{
 		if (isatty(STDIN_FILENO))
@@ -67,6 +65,8 @@ int	main(int ac, char	**av, char	**envp)
 
 	if (ac > 1 && av[1])
 		return (1);
+	if (isatty(STDIN_FILENO))
+		rl_event_hook = event;
 	init_minishell_data(&data, envp);
 	input_loop(&data);
 	clean_all_data(&data);
