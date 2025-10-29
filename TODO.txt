@@ -1,0 +1,8 @@
+1.	Check how ctrl+c work on the clusters pc, on my laptop goes
+	fine in vscode, does not work in plain termninal, i would swear
+	that on my home desktop it worked flawlessly both in vscode
+	and in a plain terminal, easy fix anyway, if does not work we
+	just revert to the old signal system, imperfect as it is, to 
+	the unexperienced eye it will be just the same. (everyone used
+	the imperfect way of handling those anyway).
+

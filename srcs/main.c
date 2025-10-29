@@ -6,7 +6,7 @@
 /*   By: lde-medi <lde-medi@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 03:00:21 by lde-medi          #+#    #+#             */
-/*   Updated: 2025/10/28 02:38:30 by lde-medi         ###   ########.fr       */
+/*   Updated: 2025/10/29 02:29:44 by lde-medi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,20 @@
 static int	event(void)
 {
 	return (0);
+}
+
+static int	worst_subject_ever(t_mini_data	*data)
+{
+	t_tkn	*tmp;
+
+	tmp = data->tokens;
+	while (tmp)
+	{
+		if (tmp->type == REDIR_HD)
+			return (0);
+		tmp = tmp->next;
+	}
+	return (1);
 }
 
 void	input_loop(t_mini_data	*data)
@@ -34,7 +48,7 @@ void	input_loop(t_mini_data	*data)
 			break ;
 		check_if_sigint(data);
 		tokenizer(data, data->prompt_d.line);
-		if (*data->prompt_d.line)
+		if (*data->prompt_d.line && worst_subject_ever(data))
 			add_history(data->prompt_d.line);
 		parse_automata(data);
 		find_shell_params_declarations(data);
